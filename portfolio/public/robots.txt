@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the origin below to the final deployment URL (see index.html).
+Sitemap: https://dheerajmahapatra.vercel.app/sitemap.xml
