@@ -181,6 +181,52 @@ body::before {
 .dock-glow { animation: glow-pulse 5s ease-in-out infinite; }
 .tl-orbit { animation: spin360 7s linear infinite; transform-box: fill-box; transform-origin: center; }
 
+/* ── skills: live signal motif in the Programming panel ─────── */
+@keyframes skills-live-ring {
+  0% { transform: scale(.55); opacity: .9; }
+  65% { opacity: .28; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes skills-live-breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 16px 4px rgba(232, 52, 28, .42); }
+  50% { transform: scale(1.16); box-shadow: 0 0 22px 7px rgba(232, 52, 28, .6); }
+}
+@keyframes skills-live-dots {
+  from { background-position: 0 0; }
+  to { background-position: 14px 0; }
+}
+.skills-live { opacity: .95; }
+.skills-live-grid {
+  position: absolute; inset: 6px 86px 6px 4px; border-radius: 999px;
+  background-image: radial-gradient(circle, rgba(232, 52, 28, .62) 0 1.6px, transparent 2px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 86%, transparent);
+  animation: skills-live-dots 7s linear infinite;
+}
+.skills-live-orbit {
+  position: absolute; right: 2px; top: 50%; width: 82px; height: 82px; margin-top: -41px;
+  border-radius: 999px; border: 1px dashed rgba(246, 241, 231, .26);
+  animation: spin360 13s linear infinite;
+}
+.skills-live-orbit::before {
+  content: ''; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; margin-left: -3px;
+  border-radius: 999px; background: var(--signal); box-shadow: 0 0 8px rgba(232, 52, 28, .9);
+}
+.skills-live-ring {
+  position: absolute; right: 30px; top: 50%; width: 26px; height: 26px; margin-top: -13px;
+  border-radius: 999px; border: 1.5px solid rgba(232, 52, 28, .78);
+  transform-origin: 50% 50%;
+  animation: skills-live-ring 3.4s cubic-bezier(.2, .55, .25, 1) infinite;
+}
+.skills-live-ring-b { animation-delay: 1.7s; }
+.skills-live-core {
+  position: absolute; right: 36px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 999px; background: var(--signal);
+  box-shadow: 0 0 16px 4px rgba(232, 52, 28, .42);
+  animation: skills-live-breathe 3.4s ease-in-out infinite;
+}
+
 /* vintage photo wash for journal placeholders + real images */
 .photo-grain::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .5;
@@ -225,7 +271,7 @@ body::before {
   50% { transform: translate(-50%, -50%) scale(1.22); box-shadow: 0 0 26px 8px rgba(232, 52, 28, .5); }
 }
 
-/* ── landing chapter: collage letters around the sticker ────── */
+/* ── landing chapter: giant PORTFOLIO lockup behind the sticker ── */
 .land-mountain {
   position: absolute; left: 50%;
   top: calc(var(--land-st) - var(--land-sh) * 0.5);
@@ -244,14 +290,30 @@ body::before {
   z-index: 5; pointer-events: none;
   will-change: transform;
 }
-.land-letters { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.land-word {
+  position: absolute; inset-inline: 0; top: 12.5%;
+  z-index: 1; display: flex; flex-direction: column; align-items: center;
+  pointer-events: none; will-change: opacity;
+}
+.land-word-row { display: flex; justify-content: center; white-space: nowrap; }
+.land-letter.giant {
+  display: block;
+  font-size: calc(var(--land-sw) * 0.158);
+  line-height: 0.82;
+  background-size: 9px 9px, auto, 100% 100%, 100% 100%;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
 .land-craft {
-  position: absolute; left: 22.2%; top: 25.9%;
+  position: absolute; left: 14%; top: 23.5%;
   font-family: 'Caveat', cursive; font-weight: 600;
   font-size: max(12px, calc(var(--land-sw) * 0.0182));
   line-height: 1; color: var(--ink); white-space: nowrap;
   transform: rotate(-4deg); transform-origin: 0 100%;
   z-index: 3;
+}
+@media (max-aspect-ratio: 1/1) {
+  .land-craft { left: 22.2%; top: 8%; }
 }
 .land-mascot {
   position: absolute; left: 50%; bottom: 27.4%;

@@ -1,8 +1,7 @@
-import { forwardRef, Fragment, memo, useImperativeHandle, useRef } from 'react'
+import { forwardRef, Fragment, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { mascot, type Chapter } from '../data/portfolioData'
 import { LANDING_RIDGE } from '../data/landingRidge'
 import { applySceneLayer, setStyle, type SceneAnimState, type SceneHandle, type StyleCache } from '../lib/sceneAnim'
-import { CLUSTERS, ClusterArt, type ClusterDef } from './LandingArt'
 import { CornerCurl } from './PaperBits'
 
 /* ── choreography maths ─────────────────────────────────────── */
@@ -39,46 +38,47 @@ function dotPose(q: number) {
   return { x, y, s: swell * settle * (1 - 0.9 * gone), o: 1 - gone }
 }
 
-/* where each letter cluster floats while the chain sweeps across */
-const CHAIN: Record<string, { x: number; y: number; s: number; r: number }> = {
-  O3: { x: 7.8, y: 46.8, s: 0.78, r: -8 },
-  I: { x: 13.8, y: 44.8, s: 0.92, r: 6 },
-  O2: { x: 21.5, y: 47.0, s: 0.8, r: -5 },
-  L: { x: 29.2, y: 46.0, s: 0.95, r: 7 },
-  R: { x: 37.0, y: 47.4, s: 0.74, r: -5 },
-  F: { x: 44.2, y: 45.6, s: 0.82, r: 5 },
-  P: { x: 52.6, y: 46.8, s: 0.7, r: -6 },
-  O1: { x: 60.2, y: 48.4, s: 0.72, r: 6 },
-}
-const CONVERGE_DELAY: Record<string, number> = { R: 0, L: 0.002, I: 0.002, F: 0.004, O1: 0.002, P: 0.006, O3: 0.008, O2: 0.01 }
+/* PORTFOLIO is set as two rows of giant halftone letters. During the intro
+   the nine letters first pop along the sweeping chain, then settle into the
+   two-row lockup behind the sticker. */
+const WORD_ROWS = [['P', 'O', 'R', 'T'], ['F', 'O', 'L', 'I', 'O']]
+const LETTERS = WORD_ROWS.flat()
+const LETTER_COUNT = LETTERS.length
+const CHAIN_POSE = [
+  { x: 9.2, y: 46.3, s: 0.72, r: -6 },
+  { x: 18.6, y: 44.7, s: 0.78, r: 5 },
+  { x: 28.0, y: 46.9, s: 0.74, r: -4 },
+  { x: 37.4, y: 45.2, s: 0.8, r: 6 },
+  { x: 46.8, y: 47.0, s: 0.72, r: -5 },
+  { x: 56.2, y: 44.9, s: 0.78, r: 5 },
+  { x: 65.6, y: 46.8, s: 0.74, r: -5 },
+  { x: 75.0, y: 45.0, s: 0.8, r: 4 },
+  { x: 84.2, y: 46.4, s: 0.7, r: -6 },
+]
 
-function clusterPose(c: ClusterDef, q: number): { x: number; y: number; r: number; s: number; o: number } | null {
-  const ch = CHAIN[c.key]
-  const t0 = Math.max(SW0 + 0.03, qAtDotX(ch.x + 4.5))
-  const a = clamp01((q - t0) / 0.045)
+function letterPose(i: number, q: number, fx: number, fy: number, sw: number, sh: number) {
+  const ch = CHAIN_POSE[i]
+  const t0 = Math.max(SW0 + 0.018, qAtDotX(ch.x + 2.8))
+  const a = clamp01((q - t0) / 0.04)
   if (a <= 0) return null
   const pop = easeOutBack(a, 1.6)
-  let tx = (ch.x / 100) * W
-  let ty = (ch.y / 100) * H
+  let tx = (ch.x / 100) * sw
+  let ty = (ch.y / 100) * sh
   let sc = ch.s * (0.35 + 0.65 * pop)
   let rot = ch.r * (2 - pop)
 
-  const fx = c.x + c.w / 2, fy = c.y + c.h / 2
-  const delay = CONVERGE_DELAY[c.key] ?? 0
+  const delay = i * 0.0014
   const u1 = easeInOut(clamp01((q - (0.455 + delay)) / 0.115))
   if (u1 > 0) {
-    /* first everyone gathers into a tight block around the centre … */
-    const mx = 0.47 * W + (fx - 0.47 * W) * 0.8
-    const my = CY + (fy - CY) * 0.86
-    const msc = 0.88
-    tx = lerp(tx, mx, u1); ty = lerp(ty, my, u1); sc = lerp(sc, msc, u1); rot = lerp(rot, 0, clamp01(u1 * 1.6))
-    /* … then the block snaps out to the final letter positions */
+    const mx = 0.5 * sw + (fx - 0.5 * sw) * 0.86
+    const my = 0.47 * sh + (fy - 0.47 * sh) * 0.86
+    tx = lerp(tx, mx, u1); ty = lerp(ty, my, u1); sc = lerp(sc, 0.9, u1); rot = lerp(rot, 0, clamp01(u1 * 1.6))
     const u2 = easeOutBack(clamp01((q - (0.575 + delay * 0.6)) / 0.105), 1.1)
     if (u2 > 0) {
-      tx = lerp(mx, fx, u2); ty = lerp(my, fy, u2); sc = lerp(msc, 1, u2)
+      tx = lerp(mx, fx, u2); ty = lerp(my, fy, u2); sc = lerp(0.9, 1, u2)
     }
   }
-  return { x: tx, y: ty, r: rot, s: sc, o: clamp01(a * 1.6) }
+  return { dx: tx - fx, dy: ty - fy, r: rot, s: sc, o: clamp01(a * 1.6) }
 }
 
 /* ── mountain silhouette (sampled ridge profile, stage coordinates) ── */
@@ -96,8 +96,6 @@ const whiteLine = LANDING_RIDGE.map(([x, y], i) => {
 }).join(' ')
 const whitePoly = `0,600 ${whiteLine} 100,600`
 
-const STAGE_CLUSTERS = CLUSTERS.map(c => ({ c, cx: c.x + c.w / 2, cy: c.y + c.h / 2 }))
-
 export interface LandingProps {
   ch: Chapter
   /** true while the auto intro plays; false renders the resting landing */
@@ -105,19 +103,20 @@ export interface LandingProps {
 }
 
 /**
- * Landing chapter — the reference-style hero: red halftone collage letters
- * spelling PORTFOLIO around the die-cut sticker, hand lettering, a torn red
- * mountain and handwritten tags. It carries the auto-playing intro (delivered
- * dot → sweeping collage chain → letters → sticker → mountain). The intro is
- * updated imperatively through `apply()` so its frames never re-render React.
+ * Landing chapter — the reference-style hero: giant red halftone PORTFOLIO
+ * lettering behind the die-cut sticker, hand lettering, a torn red mountain
+ * and handwritten tags. It carries the auto-playing intro (delivered dot →
+ * sweeping letter chain → lockup → sticker → mountain). The intro is updated
+ * imperatively through `apply()` so its frames never re-render React.
  */
 const Landing = forwardRef<SceneHandle, LandingProps>(function Landing({ ch, live = false }, ref) {
   const rootRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const mountainRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
-  const lettersRef = useRef<SVGSVGElement>(null)
-  const clusterRefs = useRef<(SVGGElement | null)[]>([])
+  const lettersRef = useRef<HTMLDivElement>(null)
+  const letterRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const layoutRef = useRef<{ w: number; h: number; xs: number[]; ys: number[] } | null>(null)
   const craftRef = useRef<HTMLSpanElement>(null)
   const shadowRef = useRef<HTMLDivElement>(null)
   const mascotRef = useRef<HTMLDivElement>(null)
@@ -132,6 +131,14 @@ const Landing = forwardRef<SceneHandle, LandingProps>(function Landing({ ch, liv
   const cache = useRef<StyleCache>({})
 
   const tagCount = ch.tags.length
+
+  /* font swaps / viewport changes alter the final letter boxes; remeasure lazily */
+  useEffect(() => {
+    const reset = () => { layoutRef.current = null }
+    window.addEventListener('resize', reset)
+    document.fonts?.ready.then(reset).catch(() => {})
+    return () => window.removeEventListener('resize', reset)
+  }, [])
 
   useImperativeHandle(ref, () => ({
     apply(a: SceneAnimState) {
@@ -199,33 +206,59 @@ const Landing = forwardRef<SceneHandle, LandingProps>(function Landing({ ch, liv
           if (dv) setStyle(c, `tag-d${k}`, dv, 'opacity', (it * 0.55 * tagsOp).toFixed(3))
         }
 
-        // collage letters (composited transforms on the cluster groups)
-        c['clusters-live'] = '1'
-        for (let i = 0; i < STAGE_CLUSTERS.length; i++) {
-          const g = clusterRefs.current[i]
-          if (!g) continue
-          const pose = clusterPose(STAGE_CLUSTERS[i].c, q)
-          if (!pose) {
-            setStyle(c, `cl-o${i}`, g, 'opacity', '0')
-            setStyle(c, `cl-v${i}`, g, 'visibility', 'hidden')
-          } else {
-            setStyle(c, `cl-o${i}`, g, 'opacity', pose.o.toFixed(3))
-            setStyle(c, `cl-v${i}`, g, 'visibility', 'visible')
-            setStyle(c, `cl-t${i}`, g, 'transform',
-              `translate(${pose.x.toFixed(2)}px, ${pose.y.toFixed(2)}px) rotate(${pose.r.toFixed(2)}deg) scale(${pose.s.toFixed(4)})`)
+        // PORTFOLIO letters (composited transforms on the halftone glyphs)
+        const stage = stageRef.current
+        if (stage) {
+          let L = layoutRef.current
+          if (!L) {
+            const sw = stage.clientWidth || W
+            const sh = stage.clientHeight || H
+            const xs: number[] = []
+            const ys: number[] = []
+            for (let i = 0; i < LETTER_COUNT; i++) {
+              const el = letterRefs.current[i]
+              if (!el) { xs.push(sw / 2); ys.push(sh / 2); continue }
+              let x = el.offsetLeft + el.offsetWidth / 2
+              let y = el.offsetTop + el.offsetHeight / 2
+              let p = el.offsetParent as HTMLElement | null
+              while (p && p !== stage) {
+                x += p.offsetLeft
+                y += p.offsetTop
+                p = p.offsetParent as HTMLElement | null
+              }
+              xs.push(x)
+              ys.push(y)
+            }
+            L = { w: sw, h: sh, xs, ys }
+            layoutRef.current = L
+          }
+          c['letters-live'] = '1'
+          for (let i = 0; i < LETTER_COUNT; i++) {
+            const g = letterRefs.current[i]
+            if (!g) continue
+            const pose = letterPose(i, q, L.xs[i], L.ys[i], L.w, L.h)
+            if (!pose) {
+              setStyle(c, `lt-o${i}`, g, 'opacity', '0')
+              setStyle(c, `lt-v${i}`, g, 'visibility', 'hidden')
+            } else {
+              setStyle(c, `lt-o${i}`, g, 'opacity', pose.o.toFixed(3))
+              setStyle(c, `lt-v${i}`, g, 'visibility', 'visible')
+              setStyle(c, `lt-t${i}`, g, 'transform',
+                `translate3d(${pose.dx.toFixed(2)}px, ${pose.dy.toFixed(2)}px, 0) rotate(${pose.r.toFixed(2)}deg) scale(${pose.s.toFixed(4)})`)
+            }
           }
         }
       } else {
         /* ── resting landing (scroll-out only) ── */
-        if (c['clusters-live'] !== '0') {
-          c['clusters-live'] = '0'
-          for (let i = 0; i < STAGE_CLUSTERS.length; i++) {
-            const g = clusterRefs.current[i]
+        if (c['letters-live'] === '1') {
+          c['letters-live'] = '0'
+          for (let i = 0; i < LETTER_COUNT; i++) {
+            const g = letterRefs.current[i]
             if (!g) continue
             g.style.transform = ''
             g.style.opacity = ''
             g.style.visibility = ''
-            delete c[`cl-t${i}`]; delete c[`cl-o${i}`]; delete c[`cl-v${i}`]
+            delete c[`lt-t${i}`]; delete c[`lt-o${i}`]; delete c[`lt-v${i}`]
           }
         }
         setStyle(c, 'mt-t', mountainRef.current, 'transform', 'translateX(-50%) translateY(0%) scaleX(1)')
@@ -271,16 +304,21 @@ const Landing = forwardRef<SceneHandle, LandingProps>(function Landing({ ch, liv
           </svg>
         </div>
 
-        {/* stage: collage letters + hand lettering + sticker */}
+        {/* stage: giant PORTFOLIO letters + hand lettering + sticker */}
         <div ref={stageRef} className="land-stage">
-          <svg ref={lettersRef} viewBox="0 0 1720 994" className="land-letters" aria-hidden>
-            {STAGE_CLUSTERS.map(({ c, cx, cy }, i) => (
-              <g key={c.key} ref={el => { clusterRefs.current[i] = el }} className="land-cluster"
-                transform={`translate(${cx} ${cy})`} opacity={1}>
-                <ClusterArt c={c} idBase="land" />
-              </g>
+          <div ref={lettersRef} className="land-word" aria-hidden data-landing-word>
+            {WORD_ROWS.map((row, r) => (
+              <div key={r} className="land-word-row">
+                {row.map((ch, c) => {
+                  const idx = r === 0 ? c : WORD_ROWS[0].length + c
+                  return (
+                    <span key={idx} ref={el => { letterRefs.current[idx] = el }}
+                      className="giant giant-paper land-letter">{ch}</span>
+                  )
+                })}
+              </div>
             ))}
-          </svg>
+          </div>
 
           <span ref={craftRef} className="land-craft" aria-hidden>{ch.script}</span>
 
