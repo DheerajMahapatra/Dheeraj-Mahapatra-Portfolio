@@ -7,17 +7,57 @@ const EASE = [0.16, 1, 0.3, 1] as const
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.13, delayChildren: 0.06 } },
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } },
 }
 
 const rise: Variants = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
+  hidden: { opacity: 0, y: 28, scale: 0.985 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: EASE } },
 }
 
 const softRise: Variants = {
   hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+}
+
+/* Each internship card fades up from below with a small scale settle; its
+   company line, date pill and role then slide in one after another. */
+const cardReveal: Variants = {
+  hidden: { opacity: 0, y: 38, scale: 0.975 },
+  show: (i: number) => ({
+    opacity: 1, y: 0, scale: 1,
+    transition: {
+      duration: 0.72, ease: EASE,
+      delay: i * 0.11,
+      delayChildren: 0.14 + i * 0.1,
+      staggerChildren: 0.085,
+    },
+  }),
+}
+
+const headerIn: Variants = {
+  hidden: { opacity: 0, x: -16 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.55, ease: EASE } },
+}
+
+const dateIn: Variants = {
+  hidden: { opacity: 0, x: 16, scale: 0.96 },
+  show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.55, ease: EASE } },
+}
+
+const titleIn: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.62, ease: EASE } },
+}
+
+/* Timeline marker halo: a quick soft ring burst that settles into a glow. */
+const markerHalo: Variants = {
+  hidden: { opacity: 0, scale: 0.45 },
+  show: {
+    opacity: [0, 0.68, 0.34],
+    scale: [0.45, 1.85, 1.45],
+    transition: { duration: 1.0, ease: 'easeOut' },
+  },
 }
 
 const initials = (org: string) =>
@@ -64,27 +104,32 @@ export default function Experience() {
               style={{ scaleY: reduced ? 1 : lineScale }} />
           </div>
 
-          <motion.div
-            variants={stagger}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.12 }}
-            className="space-y-5 pl-9">
+          <div className="space-y-5 pl-9">
             {experience.map((job, i) => (
               <motion.article key={job.org}
-                variants={rise}
-                whileHover={reduced ? undefined : { y: -4, transition: { duration: 0.25, ease: 'easeOut' } }}
+                variants={cardReveal}
+                custom={i}
+                initial={reduced ? false : 'hidden'}
+                whileInView={reduced ? undefined : 'show'}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={reduced ? undefined : { y: -5, scale: 1.006, transition: { duration: 0.25, ease: 'easeOut' } }}
                 className="group relative rounded-2xl border border-ink/12 bg-cream/90 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.6)] transition-[border-color,box-shadow] duration-300 hover:border-signal/30 hover:shadow-lift sm:p-6">
                 {/* timeline node */}
-                <span aria-hidden
-                  className="absolute -left-[35px] top-7 grid h-[22px] w-[22px] place-items-center rounded-full border-2 border-paper bg-signal shadow-[0_0_0_1px_rgba(20,20,20,.14)] transition-transform duration-300 group-hover:scale-110">
-                  <span className="h-2 w-2 rounded-full bg-paper" />
+                <span aria-hidden className="absolute -left-[35px] top-7 grid h-[22px] w-[22px] place-items-center">
+                  {!reduced && (
+                    <motion.span
+                      variants={markerHalo}
+                      className="pointer-events-none absolute inset-0 rounded-full bg-signal/30 shadow-[0_0_14px_5px_rgba(232,52,28,.45)]" />
+                  )}
+                  <span className="relative grid h-[22px] w-[22px] place-items-center rounded-full border-2 border-paper bg-signal shadow-[0_0_0_1px_rgba(20,20,20,.14)] transition-[transform,box-shadow] duration-300 group-hover:scale-110 group-hover:shadow-[0_0_0_1px_rgba(20,20,20,.14),0_0_0_5px_rgba(232,52,28,.16),0_0_14px_2px_rgba(232,52,28,.32)]">
+                    <span className="h-2 w-2 rounded-full bg-paper" />
+                  </span>
                 </span>
 
                 <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2.5">
-                  <div className="flex min-w-0 items-center gap-3">
+                  <motion.div variants={headerIn} className="flex min-w-0 items-center gap-3">
                     <span aria-hidden
-                      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink font-mono text-[12.5px] font-bold tracking-[.04em] text-paper shadow-[3px_3px_0_rgba(232,52,28,.85)]">
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink font-mono text-[12.5px] font-bold tracking-[.04em] text-paper shadow-[3px_3px_0_rgba(232,52,28,.85)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
                       {initials(job.org)}
                     </span>
                     <div className="min-w-0">
@@ -93,13 +138,13 @@ export default function Experience() {
                         {String(i + 1).padStart(2, '0')} · {job.type}
                       </p>
                     </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/85 px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[.08em] text-ink/70">
+                  </motion.div>
+                  <motion.span variants={dateIn} className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/85 px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[.08em] text-ink/70">
                     <CalendarIcon /> {job.period}
-                  </span>
+                  </motion.span>
                 </div>
 
-                <h3 className="mt-4 text-[clamp(21px,2.1vw,27px)] font-extrabold leading-tight tracking-[-.03em]">{job.role}</h3>
+                <motion.h3 variants={titleIn} className="mt-4 text-[clamp(21px,2.1vw,27px)] font-extrabold leading-tight tracking-[-.03em]">{job.role}</motion.h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-ink/80">{job.summary}</p>
 
                 <ul className="mt-3.5 space-y-2">
@@ -129,14 +174,14 @@ export default function Experience() {
                 </div>
               </motion.article>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* education + resume */}
         <motion.div
           variants={stagger}
           initial={reduced ? false : 'hidden'}
-          whileInView="show"
+          whileInView={reduced ? undefined : 'show'}
           viewport={{ once: true, amount: 0.15 }}
           className="flex flex-col gap-5">
           <motion.div variants={rise}
@@ -158,7 +203,7 @@ export default function Experience() {
           </motion.div>
 
           <motion.div ref={resumeRef} variants={rise}
-            whileHover={reduced ? undefined : { y: -4, transition: { duration: 0.25, ease: 'easeOut' } }}
+            whileHover={reduced ? undefined : { y: -5, transition: { duration: 0.25, ease: 'easeOut' } }}
             className="relative flex flex-1 flex-col overflow-hidden rounded-2xl bg-ink p-5 text-paper shadow-[0_18px_36px_-24px_rgba(40,10,0,.7)] sm:p-6">
             <motion.span aria-hidden
               style={{
