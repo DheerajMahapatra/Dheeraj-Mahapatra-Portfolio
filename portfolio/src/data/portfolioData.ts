@@ -54,28 +54,76 @@ export const mascot = {
   alt: 'Illustrated portrait of Dheeraj Mahapatra sitting on a cube with glasses and headphones around his neck',
 }
 
-// ── Hero chapters (order = scroll order) ───────────────────────
-// Six chapters, alternating paper → red and ending on red, matching
-// the reference intro: Portfolio → Programmer → Designer → Problem
-// Solver → Fast Learner → Jack of All Trades.
+// ── Hero intro scenes (order = scroll order) ────────────────────
+// Seven scenes matching the reference intro: the Portfolio landing
+// collage starts from the single red dot, then scroll tears through
+// the six chapters — PROGRAMMER → DESIGNER → PROBLEM SOLVER →
+// FAST LEARNER → FOODIE → JACK OF ALL TRADES — alternating red and
+// paper. Each chapter pairs a giant halftone word with a die-cut
+// sticker cutout of Dheeraj sitting on his cube (`public/sides/cut`,
+// extracted from the seven cards in `update image.png`), a handwritten
+// script line, torn mound, curled corners and handwritten tags.
 export type Pose = 'think' | 'laptop' | 'sketch' | 'cube' | 'read' | 'water' | 'card'
 export interface Chapter {
   key: string; label: string; lines: string[]; script: string
   pose: Pose; theme: 'paper' | 'red'; tags: string[]
+  /** transparent die-cut sticker cutout + its width / height ratio */
+  art: { src: string; alt: string; ar: number }
+}
+/** Scene zero — the landing collage the intro assembles and holds until scroll. */
+export const landingChapter: Chapter = {
+  key: 'portfolio', label: 'Portfolio', lines: ['Port', 'folio'], script: 'crafted by hand', pose: 'think', theme: 'paper',
+  tags: ['Thinker & Designer', 'Problem Solver', 'Programmer', 'Foodie'],
+  art: {
+    src: mascot.src,
+    alt: 'Die-cut sticker of Dheeraj sitting on a cube with glasses and headphones around his neck',
+    ar: 690 / 1102,
+  },
 }
 export const chapters: Chapter[] = [
-  { key: 'portfolio', label: 'Portfolio', lines: ['Port', 'folio'], script: 'crafted by hand', pose: 'think', theme: 'paper',
-    tags: ['Thinker & Designer', 'Problem Solver', 'Programmer', 'Curious Mind'] },
-  { key: 'programmer', label: 'Programmer', lines: ['Progr', 'ammer'], script: 'only cool stuff', pose: 'laptop', theme: 'red',
-    tags: ['Python', 'Data Science', 'SQL', 'Only Cool Stuff'] },
-  { key: 'designer', label: 'Designer', lines: ['Desi', 'gner'], script: 'thinking in systems', pose: 'sketch', theme: 'paper',
-    tags: ['Visual Identity', 'Dashboards', 'Data Viz', 'Sketchbooks'] },
-  { key: 'solver', label: 'Problem Solver', lines: ['Problem', 'Solver'], script: 'every twist clicks', pose: 'cube', theme: 'red',
-    tags: ['Architecture', 'Edge Cases', 'Debugging', 'Clean Systems'] },
-  { key: 'learner', label: 'Fast Learner', lines: ['Fast', 'Learner'], script: 'learning loops', pose: 'read', theme: 'paper',
-    tags: ['New Stacks', 'Models', 'Pipelines', 'Always Reading'] },
-  { key: 'jack', label: 'Jack of All Trades', lines: ['Jack', 'of All', 'Trades'], script: 'every hat, one craft', pose: 'card', theme: 'red',
-    tags: ['Data', 'Design', 'Engineering', 'All Trades'] },
+  landingChapter,
+  { key: 'programmer', label: 'Programmer', lines: ['PROGR', 'AMMER'], script: 'only cool stuff', pose: 'laptop', theme: 'red',
+    tags: ['Python', 'Data Science', 'SQL', 'Only Cool Stuff'],
+    art: {
+      src: '/sides/cut/programmer.webp',
+      alt: 'Programmer — only cool stuff: die-cut illustration of Dheeraj sitting on a cube coding on a laptop',
+      ar: 1059 / 1150,
+    } },
+  { key: 'designer', label: 'Designer', lines: ['DESI', 'GNER'], script: 'thinking in systems', pose: 'sketch', theme: 'paper',
+    tags: ['Visual Identity', 'Dashboards', 'Data Viz', 'Sketchbooks'],
+    art: {
+      src: '/sides/cut/designer.webp',
+      alt: 'Designer — thinking in systems: die-cut illustration of Dheeraj sketching in a spiral notebook',
+      ar: 959 / 1150,
+    } },
+  { key: 'solver', label: 'Problem Solver', lines: ['PROBLEM', 'SOLVER'], script: 'every twist clicks', pose: 'cube', theme: 'red',
+    tags: ['Architecture', 'Edge Cases', 'Debugging', 'Clean Systems'],
+    art: {
+      src: '/sides/cut/solver.webp',
+      alt: 'Problem Solver — every twist clicks: die-cut illustration of Dheeraj twisting a Rubik’s cube',
+      ar: 953 / 1148,
+    } },
+  { key: 'learner', label: 'Fast Learner', lines: ['FAST', 'LEARNER'], script: 'always mid-chapter', pose: 'read', theme: 'paper',
+    tags: ['New Stacks', 'Models', 'Pipelines', 'Always Reading'],
+    art: {
+      src: '/sides/cut/learner.webp',
+      alt: 'Fast Learner — always mid-chapter: die-cut illustration of Dheeraj reading an open book',
+      ar: 942 / 1138,
+    } },
+  { key: 'foodie', label: 'Foodie', lines: ['FOO', 'DIE'], script: 'always craving good food', pose: 'think', theme: 'red',
+    tags: ['Foodie Lifestyle', 'Pizza Nights', 'Street Food', 'Always Hungry'],
+    art: {
+      src: '/sides/cut/foodie.webp',
+      alt: 'Foodie — always craving good food: die-cut illustration of Dheeraj holding a slice of pizza over a pizza box',
+      ar: 1019 / 1150,
+    } },
+  { key: 'jack', label: 'Jack of All Trades', lines: ['JACK', 'OF ALL', 'TRADES'], script: 'every hat, one craft', pose: 'card', theme: 'paper',
+    tags: ['Data', 'Design', 'Engineering', 'All Trades'],
+    art: {
+      src: '/sides/cut/jack.webp',
+      alt: 'Jack of All Trades — every hat, one craft: die-cut illustration of Dheeraj holding up a playing card',
+      ar: 924 / 1150,
+    } },
 ]
 
 // ── Timeline ("The Journey So Far") ────────────────────────────
@@ -255,22 +303,36 @@ export const books: Book[] = [
 ]
 
 // ── Soundtrack ─────────────────────────────────────────────────
-// Drop MP3s into /public/audio and point `src` at them
-// (e.g. '/audio/track-01.mp3'). With no file the player falls back to a
-// tiny synthesized riff built from `root` (Hz), `tempo` (BPM) and
-// `scale` (semitone offsets). Tracks 01–03 are Dheeraj's picks;
-// 04–05 are related bhakti rotation picks.
+// Six discs, played in this order:
+//   01 Hanuman Chalisa  · 02 Sweethearts · 03 Mithe Alo
+//   04 Zara Sa          · 05 Aadat       · 06 Hum Jee Lenge
+//
+// Each disc plays from `yt` (an official, embeddable YouTube
+// upload) through the IFrame player. Drop MP3s into /public/audio
+// (`track-01.mp3` … `track-06.mp3`) and `src` starts taking
+// priority automatically (the player probes the file first).
+// Without a file and without YouTube the deck falls back to a tiny
+// synthesized riff built from `root` (Hz), `tempo` (BPM) and `scale`
+// (semitone offsets).
+//
+// Note on 03: "Mithe Alo" (Cockpit, 2017) was never sung by Arijit
+// Singh — it is Atif Aslam & Nikhita Gandhi's song. Atif's original
+// recording was withdrawn after a copyright dispute, so the official
+// full-length release on YouTube today is the recomposed Cockpit
+// recording by Arnab Dutta & Paroma Dasgupta (Zee Music). Prefer a
+// different rendition? Drop your own file at /audio/track-03.mp3.
 export interface Track {
-  title: string; artist: string; src: string
+  title: string; artist: string; src: string; yt: string
   c1: string; c2: string; ink: string; art: string
   root: number; tempo: number; scale: number[]; length: number
 }
 export const tracks: Track[] = [
-  { title: 'Hanuman Chalisa', artist: 'Rasraj Maharaj', src: '/audio/track-01.mp3', c1: '#ffb347', c2: '#d92e15', ink: '#fff7ea', art: 'HC', root: 146.8, tempo: 72, scale: [0, 1, 4, 5, 7, 8, 11, 12], length: 46 },
-  { title: 'Sweethearts', artist: 'Radhika Das', src: '/audio/track-02.mp3', c1: '#ffb3c1', c2: '#b5175a', ink: '#fff0f3', art: 'SH', root: 174.6, tempo: 80, scale: [0, 2, 4, 7, 9, 12, 14, 16], length: 42 },
-  { title: 'Achyutam Keshavam', artist: 'Radhika Das', src: '/audio/track-03.mp3', c1: '#4a89c7', c2: '#14213d', ink: '#f8f3e9', art: 'AK', root: 130.8, tempo: 70, scale: [0, 2, 4, 7, 9, 12, 14], length: 44 },
-  { title: 'Hare Krishna Maha Mantra', artist: 'Radhika Das', src: '/audio/track-04.mp3', c1: '#f2b632', c2: '#1f6f5c', ink: '#fff7ea', art: 'HK', root: 196, tempo: 76, scale: [0, 2, 4, 7, 9, 12, 14, 16], length: 46 },
-  { title: 'Shri Ram Stuti', artist: 'Traditional', src: '/audio/track-05.mp3', c1: '#ee9a2e', c2: '#2a6f4e', ink: '#fff7ea', art: 'RS', root: 155.6, tempo: 68, scale: [0, 2, 4, 5, 7, 9, 11, 12], length: 42 },
+  { title: 'Hanuman Chalisa', artist: 'Rasraj Maharaj', src: '/audio/track-01.mp3', yt: 'N86zFLRGHVE', c1: '#ffb347', c2: '#d92e15', ink: '#fff7ea', art: 'HC', root: 146.8, tempo: 72, scale: [0, 1, 4, 5, 7, 8, 11, 12], length: 46 },
+  { title: 'Sweethearts', artist: 'Radhika Das', src: '/audio/track-02.mp3', yt: '-M6Rzn01ds8', c1: '#ffb3c1', c2: '#b5175a', ink: '#fff0f3', art: 'SH', root: 174.6, tempo: 80, scale: [0, 2, 4, 7, 9, 12, 14, 16], length: 42 },
+  { title: 'Mithe Alo', artist: 'Arnab Dutta & Paroma Dasgupta', src: '/audio/track-03.mp3', yt: 'AKZmDDR1A3M', c1: '#f7c66b', c2: '#1f5f6b', ink: '#fff8ec', art: 'MA', root: 146.8, tempo: 76, scale: [0, 2, 3, 7, 9, 12, 14], length: 302 },
+  { title: 'Zara Sa', artist: 'KK', src: '/audio/track-04.mp3', yt: '-8C_2BBVWk8', c1: '#7fb2e5', c2: '#1c2f5e', ink: '#f2f7ff', art: 'ZS', root: 164.8, tempo: 82, scale: [0, 2, 4, 7, 9, 12, 14, 16], length: 308 },
+  { title: 'Aadat', artist: 'Atif Aslam', src: '/audio/track-05.mp3', yt: 'BAg1L0gM1bg', c1: '#c79be8', c2: '#3a1b57', ink: '#f7f0ff', art: 'AD', root: 123.5, tempo: 74, scale: [0, 2, 3, 7, 10, 12, 15], length: 292 },
+  { title: 'Hum Jee Lenge', artist: 'Mustafa Zahid', src: '/audio/track-06.mp3', yt: 'WYtmISG_piI', c1: '#f08a6a', c2: '#4a1414', ink: '#fff1ea', art: 'HJ', root: 110, tempo: 78, scale: [0, 2, 3, 5, 7, 8, 10, 12], length: 248 },
 ]
 
 // ── Photo journal: ten chapters ────────────────────────────────
