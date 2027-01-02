@@ -25,12 +25,6 @@ const IcoMail = () => (
     <path d="M4 7.4l7.1 5.2a1.5 1.5 0 0 0 1.8 0L20 7.4" />
   </svg>
 )
-const IcoPlug = () => (
-  <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M9 3v5M15 3v5M6.5 8h11v3.2a5.5 5.5 0 0 1-11 0zM12 16.7V21" />
-  </svg>
-)
-
 /* ── social button ──────────────────────────────────────────── */
 function Social({ label, href, children, download }: { label: string; href: string; children: ReactNode; download?: boolean }) {
   const cls = 'group relative grid h-[52px] w-[52px] place-items-center rounded-full bg-ink text-paper shadow-[0_10px_18px_-8px_rgba(40,5,0,.65),inset_0_-2px_0_rgba(255,255,255,.08)] transition duration-300 hover:-translate-y-1 hover:bg-paper hover:text-signal focus-visible:-translate-y-1'
@@ -219,9 +213,10 @@ export default function ContactDock() {
                 style={{ animationDelay: reduced ? undefined : s.d }} aria-hidden>✦</span>
             ))}
 
-            <div className={reduced ? '' : 'dock-float'}>
-              <div className="relative" style={{ perspective: '1300px' }}>
-                <div className="relative w-[268px] transition-transform duration-700 sm:w-[300px]"
+            <div className="group relative">
+              <div className={reduced ? '' : 'dock-float'}>
+                <div className="relative" style={{ perspective: '1300px' }}>
+                  <div className="relative w-[268px] transition-transform duration-700 sm:w-[300px]"
                   style={{
                     transformStyle: 'preserve-3d',
                     transform: plugged ? 'rotateX(7deg) rotateY(-13deg) rotateZ(-2deg)' : 'rotateX(10deg) rotateY(-20deg) rotateZ(-5deg)',
@@ -290,57 +285,103 @@ export default function ContactDock() {
                     </div>
                   </div>
 
-                  {/* ring ping + cable */}
-                  {plugged && (
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center" aria-hidden>
-                      {[0, 1].map(k => (
-                        <span key={k} className="absolute bottom-[2px] block h-10 w-10 rounded-full border-2 border-paper"
-                          style={{ animation: reduced ? 'none' : `ring-ping 1.5s ease-out ${k * 0.5}s infinite` }} />
-                      ))}
-                    </div>
-                  )}
+                    {/* ring ping */}
+                    {plugged && (
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center" aria-hidden>
+                        {[0, 1].map(k => (
+                          <span key={k} className="absolute bottom-[2px] block h-10 w-10 rounded-full border-2 border-paper"
+                            style={{ animation: reduced ? 'none' : `ring-ping 1.5s ease-out ${k * 0.5}s infinite` }} />
+                        ))}
+                      </div>
+                    )}
 
-                  {/* cable rising to the port */}
-                  <svg viewBox="0 0 260 220" className="pointer-events-none absolute bottom-[-176px] left-1/2 z-10 h-[200px] w-[250px] -translate-x-1/2 overflow-visible sm:bottom-[-186px] sm:w-[280px]"
-                    fill="none" aria-hidden>
-                    <motion.path d="M232 214 C 236 150, 204 112, 166 88 C 142 73, 130 50, 130 6"
-                      pathLength={1} strokeDasharray="1" stroke="#4f1006" strokeWidth="17" strokeLinecap="round"
-                      initial={false} animate={{ strokeDashoffset: plugged ? 0 : 1, opacity: plugged ? 1 : 0 }}
-                      transition={{ duration: reduced ? 0 : 0.55, ease: [0.3, 0.8, 0.3, 1] }} />
-                    <motion.path d="M232 214 C 236 150, 204 112, 166 88 C 142 73, 130 50, 130 6"
-                      pathLength={1} strokeDasharray="1" stroke="#ff8050" strokeWidth="11" strokeLinecap="round"
-                      initial={false} animate={{ strokeDashoffset: plugged ? 0 : 1, opacity: plugged ? 1 : 0 }}
-                      transition={{ duration: reduced ? 0 : 0.55, ease: [0.3, 0.8, 0.3, 1] }} />
-                    <motion.path d="M232 214 C 236 150, 204 112, 166 88 C 142 73, 130 50, 130 6"
-                      pathLength={1} strokeDasharray="1" stroke="#ffd0b3" strokeWidth="3" strokeLinecap="round" strokeOpacity=".65"
-                      initial={false} animate={{ strokeDashoffset: plugged ? 0 : 1, opacity: plugged ? 1 : 0 }}
-                      transition={{ duration: reduced ? 0 : 0.55, ease: [0.3, 0.8, 0.3, 1] }} />
-                    <motion.g initial={false} animate={{ y: plugged ? 0 : 54, opacity: plugged ? 1 : 0 }}
-                      transition={{ duration: reduced ? 0 : 0.45, ease: [0.2, 1.2, 0.3, 1] }}>
-                      {/* plug head sitting in the port */}
-                      <rect x="112" y="-14" width="36" height="25" rx="8" fill="#ffb27c" stroke="#4f1006" strokeWidth="3.5" />
-                      <rect x="120" y="-21" width="20" height="11" rx="4" fill="#d9d4ca" stroke="#4f1006" strokeWidth="3" />
-                      <rect x="116" y="-9" width="10" height="14" rx="3" fill="#fff" opacity=".35" />
-                    </motion.g>
-                  </svg>
+                    {/* cable attached to the port — moves and tilts with the handheld */}
+                    <svg viewBox="0 0 300 150" className="pointer-events-none absolute left-1/2 top-[calc(100%-20px)] z-20 block h-auto w-[280px] -translate-x-1/2 overflow-visible sm:w-[300px]" fill="none" aria-hidden>
+                      <defs>
+                        <linearGradient id="cdk-metal" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stopColor="#ffffff" /><stop offset=".45" stopColor="#d2cdc3" /><stop offset="1" stopColor="#7c766c" />
+                        </linearGradient>
+                        <linearGradient id="cdk-body" x1="0" y1="0" x2=".35" y2="1">
+                          <stop offset="0" stopColor="#ffc08a" /><stop offset=".5" stopColor="#f26a36" /><stop offset="1" stopColor="#c22f0e" />
+                        </linearGradient>
+                      </defs>
+
+                      {/* resting: coiled cable lying below, plug loose and tilted off the port */}
+                      <motion.g initial={false}
+                        animate={{ opacity: plugged ? 0 : 1, y: plugged ? 36 : 28, scale: plugged ? 0.97 : 1 }}
+                        transition={{ duration: reduced ? 0 : 0.35, ease: [0.3, 0.8, 0.3, 1] }}
+                        style={{ transformOrigin: '150px 80px' }}>
+                        <ellipse cx="150" cy="140" rx="108" ry="7" fill="rgba(60,10,0,.3)" />
+                        <g className={reduced ? '' : 'transition-transform duration-300 ease-out group-hover:-translate-y-[4px]'}>
+                          {[
+                            { stroke: '#4f1006', w: 15, dx: 0, dy: 2.5, o: 0.3 },
+                            { stroke: '#ff8050', w: 9.5, dx: 0, dy: 0, o: 1 },
+                            { stroke: '#ffd0b3', w: 2.4, dx: 0, dy: 0, o: 0.7 },
+                          ].map((s, i) => (
+                            <path key={i}
+                              d="M150 64 C 150 84, 126 92, 98 92 C 66 92, 44 100, 48 112 C 52 124, 98 128, 142 120 C 178 113, 204 124, 228 118 C 252 112, 254 96, 230 90 C 206 84, 178 92, 166 106 C 156 118, 176 128, 200 122"
+                              transform={`translate(${s.dx} ${s.dy})`} stroke={s.stroke} strokeWidth={s.w} strokeLinecap="round" strokeLinejoin="round" opacity={s.o} />
+                          ))}
+                          {/* cable tie */}
+                          <rect x="160" y="111" width="9" height="16" rx="3" fill="#4f1006" transform="rotate(-14 164 119)" />
+                          <rect x="161.5" y="113" width="5" height="12" rx="2" fill="#ffd0b3" opacity=".55" transform="rotate(-14 164 119)" />
+                          {/* loose USB-C plug resting at an angle */}
+                          <g transform="rotate(30 150 58)">
+                            <rect x="142" y="6" width="16" height="18" rx="5" fill="url(#cdk-metal)" stroke="#4f1006" strokeWidth="3.2" />
+                            <rect x="146" y="11" width="8" height="2.4" rx="1.2" fill="#4f1006" opacity=".5" />
+                            <rect x="130" y="20" width="40" height="36" rx="12" fill="url(#cdk-body)" stroke="#4f1006" strokeWidth="3.8" />
+                            <path d="M138 25 C 146 22 154 22 162 25" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="2.6" strokeLinecap="round" />
+                            <rect x="143" y="49" width="14" height="13" rx="5" fill="#4f1006" />
+                            <path d="M147 53 h6 M147 57 h6" stroke="#ffd0b3" strokeOpacity=".5" strokeWidth="1.6" strokeLinecap="round" />
+                          </g>
+                        </g>
+                      </motion.g>
+
+                      {/* plugged: plug seated in the port, cable unspooling down */}
+                      <motion.g initial={false}
+                        animate={{ opacity: plugged ? 1 : 0 }}
+                        transition={{ duration: reduced ? 0 : 0.22 }}>
+                        <motion.path d="M150 40 C 152 64, 172 84, 200 102 C 224 118, 240 132, 246 148"
+                          pathLength={1} strokeDasharray="1" stroke="#4f1006" strokeWidth="17" strokeLinecap="round"
+                          initial={false} animate={{ strokeDashoffset: plugged ? 0 : 1 }}
+                          transition={{ duration: reduced ? 0 : 0.55, ease: [0.3, 0.8, 0.3, 1] }} />
+                        <motion.path d="M150 40 C 152 64, 172 84, 200 102 C 224 118, 240 132, 246 148"
+                          pathLength={1} strokeDasharray="1" stroke="#ff8050" strokeWidth="11" strokeLinecap="round"
+                          initial={false} animate={{ strokeDashoffset: plugged ? 0 : 1 }}
+                          transition={{ duration: reduced ? 0 : 0.55, ease: [0.3, 0.8, 0.3, 1] }} />
+                        <motion.path d="M150 40 C 152 64, 172 84, 200 102 C 224 118, 240 132, 246 148"
+                          pathLength={1} strokeDasharray="1" stroke="#ffd0b3" strokeWidth="3" strokeLinecap="round" strokeOpacity=".65"
+                          initial={false} animate={{ strokeDashoffset: plugged ? 0 : 1 }}
+                          transition={{ duration: reduced ? 0 : 0.55, ease: [0.3, 0.8, 0.3, 1] }} />
+                        <motion.g initial={false} animate={{ y: plugged ? 0 : 18 }}
+                          transition={{ duration: reduced ? 0 : 0.45, ease: [0.2, 1.2, 0.3, 1] }}>
+                          <rect x="142" y="-10" width="16" height="16" rx="5" fill="url(#cdk-metal)" stroke="#4f1006" strokeWidth="3.2" />
+                          <rect x="130" y="2" width="40" height="36" rx="12" fill="url(#cdk-body)" stroke="#4f1006" strokeWidth="3.8" />
+                          <path d="M138 7 C 146 4 154 4 162 7" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="2.6" strokeLinecap="round" />
+                          <rect x="143" y="31" width="14" height="13" rx="5" fill="#4f1006" />
+                          <path d="M147 35 h6 M147 39 h6" stroke="#ffd0b3" strokeOpacity=".5" strokeWidth="1.6" strokeLinecap="round" />
+                        </motion.g>
+                      </motion.g>
+                    </svg>
+                  </div>
                 </div>
               </div>
+
+              {/* stable click target over the cable (not inside the floating animation) */}
+              <button type="button" onClick={togglePlug} aria-pressed={plugged}
+                aria-label={plugged ? 'Unplug cable from the handheld' : 'Plug the cable into the handheld'}
+                title={plugged ? 'Unplug cable' : 'Plug in cable'}
+                className="absolute left-1/2 top-[calc(100%-20px)] z-30 block h-[164px] w-[280px] -translate-x-1/2 cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper/90 sm:h-[176px] sm:w-[300px]">
+                <span className="sr-only">{plugged ? 'Unplug cable' : 'Plug in cable'}</span>
+              </button>
             </div>
 
-            {/* plug / unplug button — handwritten pill, like the reference */}
-            <div className="relative z-30 mt-4 flex flex-col items-center gap-2 sm:mt-5">
-              <button type="button" onClick={togglePlug} aria-pressed={plugged}
-                className={`inline-flex items-center gap-2.5 rounded-full px-8 py-2.5 font-hand text-[29px] font-bold leading-none transition-all duration-300 active:scale-95 ${
-                  plugged
-                    ? 'border-2 border-paper/80 bg-signal text-paper shadow-[0_12px_22px_-10px_rgba(50,5,0,.8)] hover:bg-paper hover:text-signal'
-                    : 'border-2 border-transparent bg-paper text-ink shadow-[0_12px_22px_-10px_rgba(50,5,0,.8)] hover:-translate-y-0.5 hover:bg-white'
-                }`}>
-                {plugged
-                  ? <><span className="font-mono text-[14px] leading-none" aria-hidden>⏻</span> unplug cable</>
-                  : <><IcoPlug /> plug in cable</>}
-              </button>
+            {/* space reserved for the cable hanging below the handheld */}
+            <div className="h-[154px] sm:h-[166px]" aria-hidden />
+
+            <div className="relative z-30 flex flex-col items-center gap-2">
               <span className="font-mono text-[10.5px] font-medium uppercase tracking-[.14em] text-paper/80">
-                {plugged ? (booted ? 'connected — say hello' : 'handshaking…') : 'cable stays right where you left it'}
+                {plugged ? (booted ? 'connected — say hello' : 'handshaking…') : 'tap the cable to plug in'}
               </span>
             </div>
           </motion.div>

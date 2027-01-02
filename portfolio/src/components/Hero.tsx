@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
+import { useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { chapters, type Chapter } from '../data/portfolioData'
 import { jag } from '../lib/torn'
 import Landing from './Landing'
 import SideScene from './SideScene'
 
 const INK = '#141414'
-const TS = 0.6                // share of each chapter spent in the torn-paper transition
 const N = chapters.length
+const CHAPTER_VH = 130       // scroll distance per scene (vh) — slow, scroll-scrubbed transitions
+const TS = 0.38              // share of each scene held still before the torn-paper tear starts
 const INTRO_MS = 5200         // landing collage intro: dot → sweep → PORTFOLIO collage → settle
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
 const ease = (x: number) => 1 - Math.pow(1 - clamp01(x), 3)
+const easeInOut = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t) }
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 /* ── one scene ──────────────────────────────────────────────── */
@@ -48,6 +50,9 @@ export default function Hero() {
   const ref = useRef<HTMLElement>(null)
   const reduced = !!useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  /* Smooth the scroll progress so each notch of the wheel glides through the
+     torn-paper tear instead of snapping to whole scenes. */
+  const smooth = useSpring(scrollYProgress, { stiffness: 300, damping: 38, mass: 0.55, restDelta: 0.0002 })
   const [p, setP] = useState(0)
   const poly = useMemo(() => jag(9, 64, 1.7), [])
 
@@ -58,9 +63,9 @@ export default function Hero() {
   const [intro, setIntro] = useState(0)
   const introSkip = useRef(false)
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    setP(v)
     if (v > 0.0005 && !introSkip.current) { introSkip.current = true; setIntro(1) }
   })
+  useMotionValueEvent(smooth, 'change', (v) => setP(v))
   useEffect(() => {
     if (reduced) return
     let raf = 0
@@ -91,11 +96,11 @@ export default function Hero() {
 
   const q = reduced ? 1 : clamp01(intro)
   const introDone = q >= 1
-  const u = p * N
-  const i = Math.min(N - 1, Math.floor(u))
+  const u = (Number.isFinite(p) ? clamp01(p) : 0) * N
+  const i = Math.min(N - 1, Math.max(0, Math.floor(u)))
   const f = u - i
   const t = i < N - 1 ? clamp01((f - TS) / (1 - TS)) : 0
-  const sheetY = 104 - ease(t) * 116
+  const sheetY = 104 - easeInOut(t) * 116
   const clip = `polygon(${poly.map(([x, j]) => `${x.toFixed(2)}% ${(sheetY + j).toFixed(2)}%`).join(', ')}, 100% 135%, 0% 135%)`
   const edge = poly.map(([x, j]) => `${x.toFixed(2)},${(sheetY + j).toFixed(2)}`).join(' ')
 
@@ -169,7 +174,7 @@ export default function Hero() {
   const railDot = onRed ? '#f6f1e7' : INK
 
   return (
-    <section id="hero" ref={ref} style={{ height: `${N * 100 + 100}vh` }} className="relative" aria-label="Portfolio chapters">
+    <section id="hero" ref={ref} style={{ height: `${N * CHAPTER_VH + 100}vh` }} className="relative" aria-label="Portfolio chapters">
       <h1 className="sr-only">Dheeraj Mahapatra — Data Science &amp; Analytics Portfolio</h1>
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-paper">
         {/* scenes + torn-paper sheet transition */}
