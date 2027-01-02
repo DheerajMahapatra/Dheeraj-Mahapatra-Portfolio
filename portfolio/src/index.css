@@ -513,7 +513,7 @@ body::before {
 /* deck transport buttons (DOM overlay, desktop only) */
 .rs-deck-controls { display: none; }
 .rs-deck-btn {
-  position: absolute; top: 56.5%; transform: translate(-50%, -50%);
+  position: absolute; top: 57%; transform: translate(-50%, -50%);
   display: grid; place-items: center; padding: 0; aspect-ratio: 1;
   border-radius: 999px; background: #1a1a1a; color: var(--paper);
   border: 2px solid rgba(255, 255, 255, 0.22); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
@@ -523,11 +523,11 @@ body::before {
 .rs-deck-btn:hover { background: #2e2e2e; }
 .rs-deck-btn:active { transform: translate(-50%, -50%) scale(0.9); }
 /* sized as a share of the deck art so the buttons always sit inside the shell */
-.rs-deck-btn.is-prev { left: 60.77%; width: 6%; font-size: clamp(8px, 0.82cqw, 12px); }
-.rs-deck-btn.is-play { left: 71.15%; width: 7.8%; background: var(--signal); border-color: var(--ink); font-size: clamp(9px, 0.95cqw, 13.5px); }
+.rs-deck-btn.is-prev { left: 59.423%; width: 6%; font-size: clamp(8px, 0.82cqw, 12px); }
+.rs-deck-btn.is-play { left: 69.038%; width: 7.8%; background: var(--signal); border-color: var(--ink); font-size: clamp(9px, 0.95cqw, 13.5px); }
 .rs-deck-btn.is-play:hover { background: var(--vermilion); }
-.rs-deck-btn.is-next { left: 81.54%; width: 6%; font-size: clamp(8px, 0.82cqw, 12px); }
-.rs-deck-btn.is-eject { left: 90%; width: 5.2%; font-size: clamp(7.5px, 0.76cqw, 11px); }
+.rs-deck-btn.is-next { left: 78.654%; width: 6%; font-size: clamp(8px, 0.82cqw, 12px); }
+.rs-deck-btn.is-eject { left: 86.731%; width: 5.2%; font-size: clamp(7.5px, 0.76cqw, 11px); }
 
 /* draggable plug + CD */
 .rs-plug, .rs-cd {

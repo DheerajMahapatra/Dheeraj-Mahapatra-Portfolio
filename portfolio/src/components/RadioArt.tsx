@@ -323,18 +323,26 @@ export function CdDeck({ powered, discIn, playing, reduced, readout, bayRef, bay
       <circle className="rs-lcd-led" cx="462" cy="170" r="2.6" fill="#ff8a4a" />
 
       {/* transport well (real buttons are DOM overlays; ghost icons show on touch layouts) */}
-      <rect x="284" y="176" width="212" height="122" rx="16" fill="url(#rd-panel)" stroke="#fff" strokeOpacity=".1" strokeWidth="1.8" />
+      <rect x="285" y="182" width="188" height="110" rx="15" fill="url(#rd-panel)" stroke="#fff" strokeOpacity=".1" strokeWidth="1.8" />
       <g className="rs-deck-ghost">
-        <circle cx="316" cy="226" r="17" fill="#181818" stroke="#fff" strokeOpacity=".18" strokeWidth="1.6" />
-        <path d="M311 218 v16 M326 218.5 v15 a.7.7 0 0 1 -1.1.6 l-8.4 -7.5 a.8.8 0 0 1 0 -1.2 l8.4 -7.5 a.7.7 0 0 1 1.1.6z" fill={PAPER} opacity=".8" />
-        <circle cx="370" cy="226" r="22" fill="#e8341c" stroke={INK} strokeWidth="3" />
-        <path d="M365 217.6 v16.8 a.8.8 0 0 0 1.2.7 l13 -8.4 a.8.8 0 0 0 0 -1.4 l-13 -8.4 a.8.8 0 0 0 -1.2.7z" fill={PAPER} />
-        <circle cx="424" cy="226" r="17" fill="#181818" stroke="#fff" strokeOpacity=".18" strokeWidth="1.6" />
-        <path d="M429 218 v16 M414 218.5 v15 a.7.7 0 0 0 1.1.6 l8.4 -7.5 a.8.8 0 0 0 0 -1.2 l-8.4 -7.5 a.7.7 0 0 0 -1.1.6z" fill={PAPER} opacity=".8" />
-        <circle cx="468" cy="226" r="15" fill="#181818" stroke="#fff" strokeOpacity=".18" strokeWidth="1.6" />
-        <path d="M462.5 225 l5.5 -6 l5.5 6z M462.5 228.5 h11" fill={PAPER} opacity=".8" />
-        {[{ x: 316, l: 'PREV' }, { x: 370, l: 'PLAY' }, { x: 424, l: 'NEXT' }, { x: 468, l: 'EJECT' }].map(s => (
-          <text key={s.l} x={s.x} y="264" textAnchor="middle" fontFamily={MONO} fontSize="5.8" fontWeight="700" letterSpacing="1.1" fill={PAPER} opacity=".45">{s.l}</text>
+        <g transform="translate(309 228) scale(0.882) translate(-316 -226)">
+          <circle cx="316" cy="226" r="17" fill="#181818" stroke="#fff" strokeOpacity=".18" strokeWidth="1.6" />
+          <path d="M311 218 v16 M326 218.5 v15 a.7.7 0 0 1 -1.1.6 l-8.4 -7.5 a.8.8 0 0 1 0 -1.2 l8.4 -7.5 a.7.7 0 0 1 1.1.6z" fill={PAPER} opacity=".8" />
+        </g>
+        <g transform="translate(359 228) scale(0.909) translate(-370 -226)">
+          <circle cx="370" cy="226" r="22" fill="#e8341c" stroke={INK} strokeWidth="3" />
+          <path d="M365 217.6 v16.8 a.8.8 0 0 0 1.2.7 l13 -8.4 a.8.8 0 0 0 0 -1.4 l-13 -8.4 a.8.8 0 0 0 -1.2.7z" fill={PAPER} />
+        </g>
+        <g transform="translate(409 228) scale(0.882) translate(-424 -226)">
+          <circle cx="424" cy="226" r="17" fill="#181818" stroke="#fff" strokeOpacity=".18" strokeWidth="1.6" />
+          <path d="M429 218 v16 M414 218.5 v15 a.7.7 0 0 0 1.1.6 l8.4 -7.5 a.8.8 0 0 0 0 -1.2 l-8.4 -7.5 a.7.7 0 0 0 -1.1.6z" fill={PAPER} opacity=".8" />
+        </g>
+        <g transform="translate(451 228) scale(0.867) translate(-468 -226)">
+          <circle cx="468" cy="226" r="15" fill="#181818" stroke="#fff" strokeOpacity=".18" strokeWidth="1.6" />
+          <path d="M462.5 225 l5.5 -6 l5.5 6z M462.5 228.5 h11" fill={PAPER} opacity=".8" />
+        </g>
+        {[{ x: 309, l: 'PREV' }, { x: 359, l: 'PLAY' }, { x: 409, l: 'NEXT' }, { x: 451, l: 'EJECT' }].map(s => (
+          <text key={s.l} x={s.x} y="267" textAnchor="middle" fontFamily={MONO} fontSize="5.8" fontWeight="700" letterSpacing="1.1" fill={PAPER} opacity=".45">{s.l}</text>
         ))}
       </g>
 
