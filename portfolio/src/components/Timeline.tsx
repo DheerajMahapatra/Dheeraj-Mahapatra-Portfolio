@@ -140,22 +140,22 @@ export default function Timeline() {
                 <article aria-current={on ? 'step' : undefined}
                   className="absolute transition-[opacity,transform] duration-500 ease-out"
                   style={{
-                    left: nx(i) - 18, width: CARD_W, opacity: on ? 1 : 0.42,
+                    left: nx(i) - 18, width: CARD_W, opacity: on ? 1 : 0.6,
                     top: above ? undefined : ny(i) + 40,
                     bottom: above ? vh - ny(i) + 40 : undefined,
                     transform: `translateY(${on ? 0 : above ? 8 : -8}px) scale(${on ? 1 : 0.97})`, transformOrigin: above ? 'left bottom' : 'left top',
                   }}>
                   <div className="flex items-center gap-2.5">
-                    <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[.14em] text-paper shadow-[0_0_0_1px_rgba(246,241,231,.3)]">
+                    <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[.12em] text-paper shadow-[0_0_0_1px_rgba(246,241,231,.3)]">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[.18em] text-paper/85">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[.14em] text-paper">
                       {m.date === 'Present' ? 'NOW' : m.date} · {m.category}
                     </span>
                   </div>
                   <div className="ht ht-paper mt-2 text-[46px] leading-[.9] sm:text-[54px]">{bigYear(m)}</div>
-                  <h3 className="mt-3 text-[19px] font-bold leading-snug tracking-[-.01em] text-paper">{m.title}</h3>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-paper/90">{m.summary}</p>
+                  <h3 className="mt-3 text-[20px] font-bold leading-snug tracking-[-.01em] text-paper">{m.title}</h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-paper/95">{m.summary}</p>
                 </article>
 
                 {/* handwritten margin note near the line */}
@@ -179,21 +179,21 @@ export default function Timeline() {
 
         {/* bottom ruler */}
         <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 px-4 pb-4 pt-2 sm:px-8">
-          <span className="hidden shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[.12em] text-paper/80 2xl:block 2xl:w-[300px]">
+          <span className="hidden shrink-0 whitespace-nowrap font-mono text-[11px] uppercase tracking-[.12em] text-paper/90 2xl:block 2xl:w-[300px]">
             {profile.name} · The Journey So Far
           </span>
-          <nav ref={navRef} aria-label="Milestones" className="no-scrollbar mx-auto flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-paper/25 bg-[#a81f0c]/55 p-1.5 backdrop-blur-sm">
+          <nav ref={navRef} aria-label="Milestones" className="no-scrollbar mx-auto flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-paper/40 bg-[#961a09]/80 p-1.5 backdrop-blur-sm">
             {milestones.map((m, i) => {
               const on = active === i
               return (
                 <button key={m.id} onClick={() => goto(i)} aria-label={`Jump to milestone ${i + 1}: ${m.title}`} aria-current={on ? 'step' : undefined}
-                  className={`shrink-0 rounded-full px-3 py-1.5 font-mono text-[10px] font-medium tracking-[.12em] transition-all duration-300 active:scale-95 ${on ? 'bg-ink text-paper shadow-[0_2px_0_rgba(0,0,0,.4)]' : 'border border-paper/50 text-paper hover:-translate-y-0.5 hover:bg-paper hover:text-ink'}`}>
+                  className={`shrink-0 rounded-full px-3 py-1.5 font-mono text-[11px] font-medium tracking-[.1em] transition-all duration-300 active:scale-95 ${on ? 'bg-ink text-paper shadow-[0_2px_0_rgba(0,0,0,.4)]' : 'border border-paper/60 text-paper hover:-translate-y-0.5 hover:bg-paper hover:text-ink'}`}>
                   {String(i + 1).padStart(2, '0')} · {m.era === 'Present' ? 'PRESENT' : m.era}
                 </button>
               )
             })}
           </nav>
-          <span className="hidden shrink-0 items-center justify-end gap-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[.2em] text-paper/85 xl:flex xl:w-[236px]">
+          <span className="hidden shrink-0 items-center justify-end gap-2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[.16em] text-paper/90 xl:flex xl:w-[236px]">
             {active >= n - 1 ? 'that’s the story so far' : 'Scroll'} <span aria-hidden>→</span>
           </span>
         </div>

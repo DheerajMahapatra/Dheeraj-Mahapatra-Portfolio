@@ -19,7 +19,7 @@ export default function PaperCard({ id, kicker, title, aside, children, classNam
             <h2 className="ht ht-ink mt-2.5 text-[clamp(34px,5vw,70px)]">{title}</h2>
           </div>
           {aside && (
-            <div className="pt-1 font-mono text-[10px] uppercase leading-relaxed tracking-[.16em] text-ink/50 sm:ml-auto sm:max-w-[250px] sm:pt-3 sm:text-right">
+            <div className="pt-1 font-mono text-[11px] uppercase leading-relaxed tracking-[.14em] text-ink/65 sm:ml-auto sm:max-w-[270px] sm:pt-3 sm:text-right sm:text-[11.5px]">
               {aside}
             </div>
           )}

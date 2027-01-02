@@ -174,7 +174,7 @@ export default function Flipbook() {
       <div className="relative mx-auto mt-8 flex max-w-[1100px] flex-col items-center gap-5 sm:mt-10">
         <div className="flex items-center gap-3">
           <button type="button" onClick={() => go(-1)} disabled={activeIdx === 0 || !!turn}
-            className="group inline-flex items-center gap-2 rounded-full border-2 border-paper/70 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[.18em] text-paper transition hover:bg-paper hover:text-signal disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-paper">
+            className="group inline-flex items-center gap-2 rounded-full border-2 border-paper/80 px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-paper transition hover:bg-paper hover:text-signal-deep disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-paper">
             <span className="text-[13px] leading-none transition group-hover:-translate-x-0.5">←</span> Prev
           </button>
 
@@ -188,12 +188,12 @@ export default function Flipbook() {
           </div>
 
           <button type="button" onClick={() => go(1)} disabled={activeIdx === TOTAL - 1 || !!turn}
-            className="group inline-flex items-center gap-2 rounded-full border-2 border-paper/70 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[.18em] text-paper transition hover:bg-paper hover:text-signal disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-paper">
+            className="group inline-flex items-center gap-2 rounded-full border-2 border-paper/80 px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-paper transition hover:bg-paper hover:text-signal-deep disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-paper">
             Next <span className="text-[13px] leading-none transition group-hover:translate-x-0.5">→</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[.22em] text-paper/70">
+        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-paper/85">
           <motion.span key={activeIdx}
             initial={reduced ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -201,7 +201,7 @@ export default function Flipbook() {
             className="text-[13px] font-bold text-paper">{String(activeIdx + 1).padStart(2, '0')}</motion.span>
           <span className="h-px w-8 bg-paper/40" />
           <span>{String(TOTAL).padStart(2, '0')}</span>
-          <span className="hidden text-paper/45 sm:inline">· click a page or use ← → keys</span>
+          <span className="hidden text-paper/70 sm:inline">· click a page or use ← → keys</span>
         </div>
       </div>
     </section>

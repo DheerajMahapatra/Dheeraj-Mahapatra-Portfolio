@@ -45,7 +45,7 @@ function Social({ label, href, children, download }: { label: string; href: stri
 
 /* ── the handheld ───────────────────────────────────────────── */
 function RowLabel({ children }: { children: ReactNode }) {
-  return <span className="block font-mono text-[8px] font-semibold uppercase leading-none tracking-[.17em] text-[#ff917c]">{children}</span>
+  return <span className="block font-mono text-[10px] font-semibold uppercase leading-none tracking-[.13em] text-[#ffa48f]">{children}</span>
 }
 
 function Screen({ plugged, booted, copied, onCopy }: { plugged: boolean; booted: boolean; copied: boolean; onCopy: () => void }) {
@@ -55,14 +55,14 @@ function Screen({ plugged, booted, copied, onCopy }: { plugged: boolean; booted:
     return (
       <div className={`${shell} ${plugged ? 'bg-[#0d1310]' : 'bg-[linear-gradient(150deg,#dedad1_0%,#b8b3a9_38%,#8e897f_72%,#aba69c_100%)]'}`}>
         {plugged ? (
-          <div className="flex h-full w-full flex-col justify-center px-5 font-mono text-[9px] leading-relaxed tracking-[.12em] text-[#8ff0b8]">
+          <div className="flex h-full w-full flex-col justify-center px-5 font-mono text-[10.5px] leading-relaxed tracking-[.09em] text-[#8ff0b8]">
             <p className="text-[#4fe08e]">● LINK ESTABLISHED</p>
-            <p className="mt-1 text-[#8ff0b8]/70">&gt; mounting contact card…</p>
-            <p className="text-[#8ff0b8]/70">&gt; verifying handshake…</p>
+            <p className="mt-1 text-[#8ff0b8]/85">&gt; mounting contact card…</p>
+            <p className="text-[#8ff0b8]/85">&gt; verifying handshake…</p>
             <div className="mt-3 h-[5px] w-full overflow-hidden rounded-full bg-[#16301f]">
               <span className="block h-full w-full origin-left rounded-full bg-[#4fe08e]" style={{ animation: 'boot-bar .9s ease-in-out both' }} />
             </div>
-            <p className="mt-1.5 text-right text-[#8ff0b8]/45">booting</p>
+            <p className="mt-1.5 text-right text-[#8ff0b8]/75">booting</p>
           </div>
         ) : (
           <>
@@ -72,10 +72,10 @@ function Screen({ plugged, booted, copied, onCopy }: { plugged: boolean; booted:
               <svg viewBox="0 0 24 24" className="h-8 w-8 opacity-50" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
                 <rect x="6.5" y="6.5" width="11" height="11" rx="3" /><path d="M9 2.5v4M15 2.5v4M9 17.5v4M15 17.5v4M2.5 9h4M2.5 15h4M17.5 9h4M17.5 15h4" />
               </svg>
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[.28em]">No signal</p>
-              <p className="font-mono text-[8px] uppercase tracking-[.18em] opacity-60">plug in the cable below</p>
+              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[.22em]">No signal</p>
+              <p className="font-mono text-[9.5px] uppercase tracking-[.14em] opacity-80">plug in the cable below</p>
             </div>
-            <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-1.5 font-mono text-[7px] uppercase tracking-[.2em] text-[#4d4942]/55">
+            <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-1.5 font-mono text-[8.5px] font-medium uppercase tracking-[.14em] text-[#4d4942]/80">
               <span className="inline-block h-1.5 w-3.5 rounded-[2px] border border-current"><span className="block h-full w-1/2 bg-current" /></span>
               pocket contact deck · v26
             </div>
@@ -93,26 +93,26 @@ function Screen({ plugged, booted, copied, onCopy }: { plugged: boolean; booted:
       <div className="pointer-events-none absolute -left-10 top-0 h-32 w-24 rotate-[24deg] bg-white/[.07] blur-[2px]" />
       <div className="relative flex h-full flex-col px-4 pb-3 pt-3">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold tracking-[.16em] text-[#4fe08e]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[.13em] text-[#4fe08e]">
             <span className="inline-block h-[7px] w-[7px] rounded-full bg-[#4fe08e] shadow-[0_0_8px_2px_rgba(79,224,142,.7)]" style={{ animation: 'pulse-dot 1.8s ease-in-out infinite' }} />
             ONLINE
           </span>
-          <span className="font-mono text-[8px] tracking-[.18em] text-[#8ff0b8]/60">CONTACT · {profile.year}</span>
+          <span className="font-mono text-[9px] font-medium tracking-[.13em] text-[#8ff0b8]/85">CONTACT · {profile.year}</span>
         </div>
 
-        <p className="mt-2 font-hand text-[43px] font-semibold leading-[.95] text-[#f6f1e7]">{profile.scriptName}</p>
-        <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[.18em] text-[#8ff0b8]/55">{profile.handle} · {profile.location.split(',')[0]}</p>
+        <p className="mt-2 font-hand text-[39px] font-semibold leading-[.95] text-[#f6f1e7]">{profile.scriptName}</p>
+        <p className="mt-1 font-mono text-[9px] font-medium uppercase tracking-[.1em] text-[#8ff0b8]/80">{profile.handle} · {profile.location.split(',')[0]}</p>
 
         <div className="mt-auto space-y-2">
           <button type="button" onClick={onCopy} title={`Copy ${profile.email}`}
             className="block w-full rounded-[10px] border border-[#E8341C] bg-[#E8341C]/10 px-3 py-2 text-left transition hover:bg-[#E8341C]/25 active:scale-[.985]">
             <RowLabel>{copied ? 'COPIED TO CLIPBOARD ✓' : 'MAIL · TAP TO COPY'}</RowLabel>
-            <span className="mt-1 block truncate font-mono text-[10.5px] font-medium tracking-[-.01em] text-[#f6f1e7]">{profile.email}</span>
+            <span className="mt-1 block break-all font-mono text-[10.5px] font-medium leading-tight tracking-[-.01em] text-[#f6f1e7]">{profile.email}</span>
           </button>
           <a href={profile.phoneHref} title={`Call ${profile.phone}`}
             className="block w-full rounded-[10px] border border-[#E8341C] bg-[#E8341C]/10 px-3 py-2 transition hover:bg-[#E8341C]/25 active:scale-[.985]">
             <RowLabel>PHONE NUMBER · TAP TO CALL</RowLabel>
-            <span className="mt-1 block truncate font-mono text-[10.5px] font-medium tracking-[-.01em] text-[#f6f1e7]">{profile.phone}</span>
+            <span className="mt-1 block font-mono text-[10.5px] font-medium tracking-[-.01em] text-[#f6f1e7]">{profile.phone}</span>
           </a>
         </div>
       </div>
@@ -182,16 +182,16 @@ export default function ContactDock() {
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.24em] text-paper/75">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[.18em] text-paper/90">
               <span className="text-paper">✦</span> One more thing
             </p>
             <h2 className="mt-1 font-hand text-[clamp(74px,11.5vw,168px)] font-bold leading-[.82] tracking-[-.01em] text-paper drop-shadow-[0_6px_0_rgba(110,12,0,.35)]">
               Get in touch
             </h2>
           </div>
-          <p className="max-w-[300px] pb-2 font-mono text-[10px] uppercase leading-relaxed tracking-[.18em] text-paper/70 sm:text-right">
+          <p className="max-w-[320px] pb-2 font-mono text-[11px] uppercase leading-relaxed tracking-[.13em] text-paper/90 sm:text-right">
             Plug in the little orange deck,<br />
-            <span className="text-paper/45">tap a button or drop a note below — same inbox.</span>
+            <span className="text-paper/75">tap a button or drop a note below — same inbox.</span>
           </p>
         </motion.div>
 
@@ -339,7 +339,7 @@ export default function ContactDock() {
                   ? <><span className="font-mono text-[14px] leading-none" aria-hidden>⏻</span> unplug cable</>
                   : <><IcoPlug /> plug in cable</>}
               </button>
-              <span className="font-mono text-[9px] uppercase tracking-[.2em] text-paper/50">
+              <span className="font-mono text-[10.5px] font-medium uppercase tracking-[.14em] text-paper/80">
                 {plugged ? (booted ? 'connected — say hello' : 'handshaking…') : 'cable stays right where you left it'}
               </span>
             </div>
@@ -366,8 +366,8 @@ export default function ContactDock() {
               <Social label="LinkedIn profile (opens in a new tab)" href={profile.linkedin}><IcoLinkedIn /></Social>
               <Social label="GitHub profile (opens in a new tab)" href={profile.github}><IcoGitHub /></Social>
               <Social label="Send an email" href={`mailto:${profile.email}`}><IcoMail /></Social>
-              <span className="ml-1 hidden font-mono text-[9.5px] uppercase leading-relaxed tracking-[.16em] text-paper/55 sm:block">
-                @dheerajmahapatra<br /><span className="text-paper/35">across the internet</span>
+              <span className="ml-1 hidden font-mono text-[10.5px] uppercase leading-relaxed tracking-[.12em] text-paper/85 sm:block">
+                @dheerajmahapatra<br /><span className="text-paper/65">across the internet</span>
               </span>
             </div>
 
@@ -386,22 +386,22 @@ export default function ContactDock() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 mt-12 grid grid-cols-1 gap-x-6 gap-y-5 border-t border-paper/25 pt-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <dt className="font-mono text-[9px] uppercase tracking-[.2em] text-paper/50">Based in</dt>
+            <dt className="font-mono text-[10.5px] font-medium uppercase tracking-[.15em] text-paper/80">Based in</dt>
             <dd className="mt-1 text-[14.5px] font-semibold text-paper">{profile.location}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[9px] uppercase tracking-[.2em] text-paper/50">Status</dt>
+            <dt className="font-mono text-[10.5px] font-medium uppercase tracking-[.15em] text-paper/80">Status</dt>
             <dd className="mt-1 inline-flex items-center gap-2 text-[14.5px] font-semibold text-paper">
               <span className="inline-block h-2 w-2 rounded-full bg-[#7dffb0] shadow-[0_0_10px_2px_rgba(125,255,176,.6)]" aria-hidden />
               Open to DS internships · {profile.year}
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[9px] uppercase tracking-[.2em] text-paper/50">Mail</dt>
-            <dd className="mt-1"><a href={`mailto:${profile.email}`} className="break-words text-[13px] font-medium text-paper underline decoration-paper/35 underline-offset-4 transition hover:decoration-paper">{profile.email}</a></dd>
+            <dt className="font-mono text-[10.5px] font-medium uppercase tracking-[.15em] text-paper/80">Mail</dt>
+            <dd className="mt-1"><a href={`mailto:${profile.email}`} className="break-words text-[13.5px] font-medium text-paper underline decoration-paper/45 underline-offset-4 transition hover:decoration-paper">{profile.email}</a></dd>
           </div>
           <div>
-            <dt className="font-mono text-[9px] uppercase tracking-[.2em] text-paper/50">Phone</dt>
+            <dt className="font-mono text-[10.5px] font-medium uppercase tracking-[.15em] text-paper/80">Phone</dt>
             <dd className="mt-1"><a href={profile.phoneHref} className="text-[14px] font-medium text-paper underline decoration-paper/35 underline-offset-4 transition hover:decoration-paper">{profile.phone}</a></dd>
           </div>
         </motion.dl>

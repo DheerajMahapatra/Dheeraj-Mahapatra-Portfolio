@@ -241,7 +241,7 @@ export default function Turntable() {
   const pct = Math.min(100, (P.time / Math.max(0.1, P.dur)) * 100)
 
   const aside = P.playing ? (
-    <span className="pill-label border border-signal/30 bg-white text-signal shadow-sm">
+    <span className="pill-label border border-signal/40 bg-white text-signal-deep shadow-sm">
       <span className="inline-block h-2 w-2 rounded-full bg-signal" style={{ animation: 'pulse-dot 1.6s ease-in-out infinite' }} />
       {!reduced && (
         <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden>
@@ -251,7 +251,7 @@ export default function Turntable() {
       SPINNING · #{String(P.idx + 1).padStart(2, '0')}
     </span>
   ) : (
-    <span className="pill-label border border-ink/20 bg-white/60 text-ink/55">
+    <span className="pill-label border border-ink/20 bg-white/70 text-ink/70">
       <span className="text-signal">✦</span> PICK A CD TO SPIN
     </span>
   )
@@ -268,14 +268,14 @@ export default function Turntable() {
         <div className="flex min-w-0 flex-col gap-4">
           <div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-[0_20px_40px_-24px_rgba(70,10,0,.5)] sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-[10px] font-semibold tracking-[.18em] text-signal">TRACK {String(P.idx + 1).padStart(2, '0')} · DESI ROTATION</p>
+              <p className="font-mono text-[11px] font-semibold tracking-[.14em] text-signal-deep">TRACK {String(P.idx + 1).padStart(2, '0')} · DESI ROTATION</p>
               {P.engine === 'youtube' ? (
                 <a href={`https://www.youtube.com/watch?v=${tr.yt}`} target="_blank" rel="noopener noreferrer"
-                  className="shrink-0 font-mono text-[8.5px] tracking-[.14em] text-ink/35 transition hover:text-signal">
+                  className="shrink-0 font-mono text-[10px] font-medium tracking-[.1em] text-ink/60 transition hover:text-signal-deep">
                   STREAMING · YOUTUBE ↗
                 </a>
               ) : (
-                <span className="shrink-0 font-mono text-[8.5px] tracking-[.14em] text-ink/35">
+                <span className="shrink-0 font-mono text-[10px] font-medium tracking-[.1em] text-ink/60">
                   {P.engine === 'file' ? 'AUDIO FILE' : 'SYNTH PREVIEW'}
                 </span>
               )}
@@ -288,8 +288,8 @@ export default function Turntable() {
               className="mt-4 flex items-center gap-4">
               <Cover t={tr} px={76} className="h-[76px] w-[76px] shadow-[0_12px_20px_-8px_rgba(40,10,0,.5)] ring-1 ring-black/10" />
               <div className="min-w-0">
-                <h3 className="truncate text-[26px] font-extrabold leading-tight tracking-[-.025em] sm:text-[30px]">{tr.title}</h3>
-                <p className="truncate text-[14px] text-ink/55">{tr.artist}</p>
+                <h3 className="break-words text-[25px] font-extrabold leading-[1.05] tracking-[-.025em] sm:text-[28px]">{tr.title}</h3>
+                <p className="mt-1 break-words text-[13.5px] leading-snug text-ink/70">{tr.artist}</p>
               </div>
             </motion.div>
 
@@ -316,14 +316,14 @@ export default function Turntable() {
                   className="grid h-10 w-10 place-items-center rounded-full text-ink/65 transition hover:bg-ink/5 hover:text-ink active:scale-95"><IconNext /></button>
               </div>
               <div className="flex items-center gap-2">
-                <span className="hidden font-mono text-[9px] tracking-[.16em] text-ink/35 sm:block">VOL</span>
+                <span className="hidden font-mono text-[10px] font-medium tracking-[.14em] text-ink/60 sm:block">VOL</span>
                 <input type="range" aria-label="Volume" min={0} max={1} step={0.01} value={P.muted ? 0 : P.vol}
                   onChange={e => P.setVol(Number(e.target.value))} className="h-1 w-20 cursor-pointer accent-[#E8341C]" />
               </div>
             </div>
 
             <div className="mt-4 flex items-center gap-3">
-              <span className="w-9 shrink-0 font-mono text-[11px] tabular-nums text-ink/70">{fmt(P.time)}</span>
+              <span className="w-9 shrink-0 font-mono text-[11px] tabular-nums text-ink/80">{fmt(P.time)}</span>
               <label className="relative h-6 min-w-0 flex-1 cursor-pointer rounded-full focus-within:ring-2 focus-within:ring-signal focus-within:ring-offset-2">
                 <span className="absolute inset-x-0 top-1/2 block h-[5px] -translate-y-1/2 overflow-hidden rounded-full bg-ink/10">
                   <span className="block h-full rounded-full bg-signal" style={{ width: `${pct}%` }} />
@@ -332,7 +332,7 @@ export default function Turntable() {
                 <input type="range" aria-label="Seek through track" min={0} max={Math.max(0.1, P.dur)} step={0.1} value={Math.min(P.time, P.dur)}
                   onChange={e => P.seek(Number(e.target.value))} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
               </label>
-              <span className="w-9 shrink-0 text-right font-mono text-[11px] tabular-nums text-ink/50">{fmt(P.dur)}</span>
+              <span className="w-9 shrink-0 text-right font-mono text-[11px] tabular-nums text-ink/65">{fmt(P.dur)}</span>
               <button type="button" onClick={P.toggleMute} aria-label={P.muted ? 'Unmute' : 'Mute'} aria-pressed={P.muted}
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink/70 transition hover:bg-ink/5 hover:text-ink">
                 <IconVolume muted={P.muted} />
@@ -340,7 +340,7 @@ export default function Turntable() {
             </div>
           </div>
 
-          <p className="px-1 font-hand text-[23px] leading-tight text-ink/55">
+          <p className="px-1 font-hand text-[23px] leading-tight text-ink/75">
             {P.playing ? 'Needle down. Volume up. Just water in hand.' : 'Pick a disc, drop the needle, keep building.'}
           </p>
         </div>
@@ -349,10 +349,10 @@ export default function Turntable() {
       {/* interactive radio + CD deck, moved here from the intro */}
       <div className="mt-8 border-t border-ink/10 pt-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <p className="font-mono text-[10px] uppercase tracking-[.18em] text-ink/50">
+          <p className="font-mono text-[11px] uppercase tracking-[.14em] text-ink/65">
             On the air · plug the radio in &amp; drop a disc
           </p>
-          <span className="pill-label border border-ink/15 bg-white/60 text-ink/55">
+          <span className="pill-label border border-ink/20 bg-white/70 text-ink/70">
             Mouse · Touch · Keyboard
           </span>
         </div>
@@ -363,24 +363,24 @@ export default function Turntable() {
 
       {/* CD collection */}
       <div className="mt-7 border-t border-ink/10 pt-5">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[.18em] text-ink/50">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[.14em] text-ink/65">
           <span>CD collection · {tracks.length} discs</span>
-          <span className="text-ink/40">Scroll &amp; click a CD to play</span>
+          <span className="text-ink/55">Scroll &amp; click a CD to play</span>
         </div>
         <div ref={stripRef} className="no-scrollbar relative -mx-1 mt-3 flex gap-4 overflow-x-auto px-1 pb-3 pt-2 sm:gap-5">
           {tracks.map((t, i) => {
             const on = i === P.idx
             return (
               <button key={t.title} ref={el => { cdRefs.current[i] = el }} type="button" onClick={() => P.select(i)} aria-label={`Play ${t.title} by ${t.artist}`} aria-pressed={on}
-                className="group w-[88px] shrink-0 text-center">
+                className="group w-[92px] shrink-0 text-center">
                 <span className={`relative mx-auto block h-[68px] w-[68px] rounded-full p-[3px] transition-all duration-300 ${on ? 'ring-[2.5px] ring-signal ring-offset-[3px] ring-offset-[#f0eade]' : 'group-hover:-translate-y-1'}`}>
                   <span className={`block h-full w-full ${on && P.playing && !reduced ? 'spin-disc' : ''} ${reduced ? '' : 'transition-transform duration-500 group-hover:rotate-[28deg]'}`}>
                     <Cover t={t} px={68} round className="h-full w-full shadow-[0_8px_12px_-5px_rgba(40,10,0,.5)]" />
                   </span>
                   <span className="pointer-events-none absolute left-1/2 top-1/2 block h-[17px] w-[17px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#f0eade] bg-[#241712] shadow-[inset_0_1px_2px_rgba(0,0,0,.7)]" />
                 </span>
-                <span className={`mt-2 block line-clamp-2 min-h-[27px] text-[11.5px] font-bold leading-[1.15] ${on ? 'text-ink' : 'text-ink/70'}`}>{t.title}</span>
-                <span className="mt-0.5 block truncate text-[9.5px] leading-tight text-ink/45">{t.artist}</span>
+                <span className={`mt-2 block line-clamp-2 min-h-[29px] text-[12px] font-bold leading-[1.2] transition-colors group-hover:text-ink ${on ? 'text-ink' : 'text-ink/75'}`}>{t.title}</span>
+                <span className="mt-1 block text-[10.5px] leading-[1.3] text-ink/65">{t.artist}</span>
               </button>
             )
           })}

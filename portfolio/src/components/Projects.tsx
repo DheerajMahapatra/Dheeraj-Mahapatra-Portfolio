@@ -8,10 +8,10 @@ function Badges({ items, tone = 'paper' }: { items: string[]; tone?: 'paper' | '
     <ul className="flex flex-wrap gap-1.5">
       {items.map(s => (
         <li key={s}
-          className={`rounded-full px-2.5 py-1 font-mono text-[9px] font-medium uppercase leading-none tracking-[.1em] ${
+          className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase leading-none tracking-[.06em] ${
             tone === 'paper'
-              ? 'border border-ink/15 bg-paper/80 text-ink/70'
-              : 'border border-paper/25 bg-paper/10 text-paper/85'
+              ? 'border border-ink/20 bg-paper/90 text-ink/75'
+              : 'border border-paper/30 bg-paper/10 text-paper/90'
           }`}>
           {s}
         </li>
@@ -30,7 +30,7 @@ function GithubIcon() {
 
 function ProjectLinks({ p, size = 'sm' }: { p: Project; size?: 'sm' | 'lg' }) {
   const base = `inline-flex items-center justify-center gap-1.5 rounded-full font-mono font-semibold uppercase transition duration-300 hover:-translate-y-0.5 ${
-    size === 'lg' ? 'px-4 py-2 text-[10px] tracking-[.16em]' : 'px-3.5 py-2 text-[9.5px] tracking-[.14em]'
+    size === 'lg' ? 'px-4 py-2 text-[11px] tracking-[.13em]' : 'px-3.5 py-2 text-[10.5px] tracking-[.1em]'
   }`
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -40,7 +40,7 @@ function ProjectLinks({ p, size = 'sm' }: { p: Project; size?: 'sm' | 'lg' }) {
       </a>
       {p.demo && (
         <a href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.title} demo (opens in a new tab)`}
-          className={`${base} border border-signal/25 bg-signal/[.08] text-signal hover:bg-signal hover:text-paper`}>
+          className={`${base} border border-signal/35 bg-signal/[.07] text-signal-deep hover:bg-signal-deep hover:text-paper`}>
           Live demo <span aria-hidden>↗</span>
         </a>
       )}
@@ -83,15 +83,15 @@ function FloatingThumb({ p, i, progress, active, onSelect, reduced }: {
             <img src={p.image} alt={p.imageAlt} width={960} height={600} loading="lazy" decoding="async" draggable={false}
               className={`block h-full w-full object-cover transition-transform duration-700 ${active ? 'scale-[1.03]' : 'scale-100 group-hover:scale-[1.06]'}`} />
           </span>
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/90 via-black/70 to-transparent px-3 pb-2 pt-8 text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-            <span className="block text-[11px] font-bold leading-tight">{p.title}</span>
-            <span className="mt-0.5 block truncate font-mono text-[8px] uppercase tracking-[.12em] text-white/75">{p.stack.join(' · ')}</span>
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/90 via-black/75 to-transparent px-3 pb-2.5 pt-8 text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+            <span className="block text-[12px] font-bold leading-tight">{p.title}</span>
+            <span className="mt-1 block font-mono text-[10px] uppercase leading-snug tracking-[.06em] text-white/85">{p.stack.join(' · ')}</span>
           </span>
-          <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 font-mono text-[8px] font-semibold tracking-[.12em] text-ink shadow-sm">
+          <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[.08em] text-ink shadow-sm">
             {String(i + 1).padStart(2, '0')}
           </span>
           {p.demo && (
-            <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/85 px-2 py-0.5 font-mono text-[7.5px] font-semibold uppercase tracking-[.12em] text-paper backdrop-blur-sm">
+            <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/85 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[.06em] text-paper backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#7dffb0]" aria-hidden /> Live
             </span>
           )}
@@ -118,7 +118,7 @@ export default function Projects() {
         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         className="relative mx-auto max-w-[1240px] rounded-[28px] bg-cream px-4 pb-6 pt-5 text-ink shadow-card sm:rounded-[40px] sm:px-8 sm:pb-8 sm:pt-7">
         {/* top meta row */}
-        <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[.2em] text-ink/55">
+        <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[.15em] text-ink/65">
           <span className="inline-flex items-center gap-2"><span className="text-signal">✦</span> Selected work · public repos</span>
           <span>{String(projects.length).padStart(2, '0')} projects</span>
         </div>
@@ -139,7 +139,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mt-5 max-w-[280px] text-[14px] leading-relaxed text-ink/55 lg:max-w-[360px] lg:text-[15px]">
+              className="mx-auto mt-5 max-w-[280px] text-[14.5px] leading-relaxed text-ink/70 lg:max-w-[360px] lg:text-[15.5px]">
               Real screenshots from things I&rsquo;ve shipped — hover or click a card to inspect it.
             </motion.p>
           </div>
@@ -147,13 +147,13 @@ export default function Projects() {
             <FloatingThumb key={p.title} p={p} i={i} progress={scrollYProgress} active={sel === i}
               onSelect={() => setSel(i)} reduced={reduced} />
           ))}
-          <p className="absolute bottom-0 left-0 font-mono text-[10px] uppercase tracking-[.2em] text-ink/40">Hover or click a screenshot · details below</p>
+          <p className="absolute bottom-0 left-0 font-mono text-[11px] uppercase tracking-[.15em] text-ink/60">Hover or click a screenshot · details below</p>
         </div>
 
         {/* mobile: stacked list with real thumbnails, badges and links */}
         <div className="mt-6 md:hidden">
           <h2 className="text-center text-[clamp(52px,15vw,84px)] font-black leading-[.9] tracking-[-.055em] text-ink">Things I&rsquo;ve<br />Built.</h2>
-          <p className="mx-auto mt-3 max-w-[320px] text-center text-[14px] leading-relaxed text-ink/55">
+          <p className="mx-auto mt-3 max-w-[330px] text-center text-[14.5px] leading-relaxed text-ink/70">
             Real screenshots from projects I&rsquo;ve shipped — tap through for code and live demos.
           </p>
           <div className="mt-6 space-y-4">
@@ -166,14 +166,14 @@ export default function Projects() {
                 className="rounded-2xl border border-ink/10 bg-white p-2.5 shadow-sm">
                 <div className="relative overflow-hidden rounded-xl bg-paper-deep ring-1 ring-black/10">
                   <div className="aspect-[16/10] overflow-hidden">
-                    <img src={p.image} alt={p.imageAlt} width={960} height={600} loading="lazy" decoding="async" draggable={false}
+                    <img src={p.image} alt={p.imageAlt} width={960} height={600} loading="eager" decoding="async" draggable={false}
                       className="block h-full w-full object-cover" />
                   </div>
-                  <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[.12em] text-ink shadow-sm">
+                  <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-[.08em] text-ink shadow-sm">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {p.demo && (
-                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-ink/85 px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[.12em] text-paper backdrop-blur-sm">
+                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-ink/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[.06em] text-paper backdrop-blur-sm">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#7dffb0]" aria-hidden /> Live demo
                     </span>
                   )}
@@ -181,7 +181,7 @@ export default function Projects() {
                 <div className="px-1.5 pb-1.5 pt-3.5">
                   <h3 className="text-[17px] font-bold leading-tight tracking-[-.01em]">{p.title}</h3>
                   <div className="mt-2"><Badges items={p.stack} /></div>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink/70">{p.blurb}</p>
+                  <p className="mt-2.5 text-[14px] leading-relaxed text-ink/80">{p.blurb}</p>
                   <div className="mt-3.5"><ProjectLinks p={p} /></div>
                 </div>
               </motion.article>
@@ -204,12 +204,12 @@ export default function Projects() {
                   </span>
                   <div className="min-w-0">
                     <h3 className="text-[19px] font-bold leading-tight tracking-[-.015em]">{cur.title}</h3>
-                    <p className="mt-1 max-w-[62ch] text-[13.5px] leading-relaxed text-ink/65">{cur.blurb}</p>
+                    <p className="mt-1 max-w-[62ch] text-[14px] leading-relaxed text-ink/80">{cur.blurb}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 flex-col items-start gap-2.5 sm:items-end">
                   <ProjectLinks p={cur} size="lg" />
-                  <span className="font-mono text-[9px] uppercase tracking-[.14em] text-ink/40">
+                  <span className="font-mono text-[11px] uppercase tracking-[.1em] text-ink/60">
                     {cur.demo ? 'Code on GitHub · live demo online' : 'Code on GitHub · no public demo'}
                   </span>
                 </div>
@@ -224,11 +224,11 @@ export default function Projects() {
         {/* resume-only projects: honest, no fake repo links */}
         <div className="mt-6 rounded-2xl border border-ink/10 bg-paper/70 px-4 py-4 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[.2em] text-ink/55">
-              <span className="text-signal">✦</span> Also on the resume · code shared on request
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-ink/65">
+              <span className="text-signal-deep">✦</span> Also on the resume · code shared on request
             </p>
             <a href={profile.resume} download={profile.resumeFileName}
-              className="font-mono text-[9.5px] font-semibold uppercase tracking-[.14em] text-signal underline decoration-signal/35 underline-offset-4 transition hover:decoration-signal">
+              className="font-mono text-[11px] font-semibold uppercase tracking-[.1em] text-signal-deep underline decoration-signal/45 underline-offset-4 transition hover:decoration-signal-deep">
               Read the resume (PDF) ↓
             </a>
           </div>
@@ -236,10 +236,10 @@ export default function Projects() {
             {resumeOnlyProjects.map(p => (
               <div key={p.title} className="rounded-xl border border-ink/10 bg-white/70 px-3.5 py-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                  <h3 className="text-[14px] font-bold tracking-[-.01em]">{p.title}</h3>
-                  <span className="font-mono text-[8.5px] uppercase tracking-[.12em] text-ink/45">{p.stack}</span>
+                  <h3 className="text-[14.5px] font-bold tracking-[-.01em]">{p.title}</h3>
+                  <span className="font-mono text-[10px] uppercase tracking-[.08em] text-ink/60">{p.stack}</span>
                 </div>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink/65">{p.blurb}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-ink/80">{p.blurb}</p>
               </div>
             ))}
           </div>
@@ -247,7 +247,7 @@ export default function Projects() {
 
         <div className="mt-5 flex justify-center">
           <a href={profile.github} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-2.5 font-mono text-[10px] font-semibold tracking-[.16em] text-ink transition hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-paper">
+            className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[.13em] text-ink transition hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-paper">
             <GithubIcon /> More on GitHub <span aria-hidden>↗</span>
           </a>
         </div>

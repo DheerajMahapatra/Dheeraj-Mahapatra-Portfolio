@@ -34,7 +34,7 @@ export default function Footer() {
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const toTop = () => window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })
 
-  const chip = 'inline-flex items-center gap-2 rounded-full border border-paper/25 px-4 py-2 font-mono text-[9.5px] font-semibold uppercase tracking-[.14em] text-paper transition duration-300 hover:-translate-y-0.5 hover:border-paper hover:bg-paper hover:text-ink'
+  const chip = 'inline-flex items-center gap-2 rounded-full border border-paper/35 px-4 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[.11em] text-paper transition duration-300 hover:-translate-y-0.5 hover:border-paper hover:bg-paper hover:text-ink'
 
   return (
     <footer id="footer" className="on-red relative overflow-hidden bg-[#101010] text-paper">
@@ -54,7 +54,7 @@ export default function Footer() {
               aria-label={`${profile.name} — back to top`}>
               {profile.scriptName}
             </button>
-            <p className="mt-4 max-w-[40ch] text-[14px] leading-relaxed text-paper/65">
+            <p className="mt-4 max-w-[40ch] text-[14.5px] leading-relaxed text-paper/80">
               {profile.role} — building ML, BI and the occasional very useful bot from Jamshedpur, India.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -75,11 +75,11 @@ export default function Footer() {
 
           {/* explore */}
           <nav aria-label="Footer: explore">
-            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[.2em] text-paper/40">Explore</p>
+            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[.16em] text-paper/75">Explore</p>
             <ul className="mt-4 space-y-2.5">
               {explore.map(([label, id]) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="group inline-flex items-center gap-2 text-[14px] font-medium text-paper/80 transition hover:text-paper">
+                  <a href={`#${id}`} className="group inline-flex items-center gap-2 text-[14.5px] font-medium text-paper/90 transition hover:text-paper">
                     <span aria-hidden className="h-px w-3 bg-signal transition-all duration-300 group-hover:w-5" />
                     {label}
                   </a>
@@ -90,11 +90,11 @@ export default function Footer() {
 
           {/* more */}
           <nav aria-label="Footer: more sections">
-            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[.2em] text-paper/40">More</p>
+            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[.16em] text-paper/75">More</p>
             <ul className="mt-4 space-y-2.5">
               {more.map(([label, id]) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="group inline-flex items-center gap-2 text-[14px] font-medium text-paper/80 transition hover:text-paper">
+                  <a href={`#${id}`} className="group inline-flex items-center gap-2 text-[14.5px] font-medium text-paper/90 transition hover:text-paper">
                     <span aria-hidden className="h-px w-3 bg-signal transition-all duration-300 group-hover:w-5" />
                     {label}
                   </a>
@@ -105,21 +105,21 @@ export default function Footer() {
 
           {/* contact */}
           <div>
-            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[.2em] text-paper/40">Get in touch</p>
-            <ul className="mt-4 space-y-2.5 text-[14px]">
+            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[.16em] text-paper/75">Get in touch</p>
+            <ul className="mt-4 space-y-2.5 text-[14.5px]">
               <li>
-                <a href={`mailto:${profile.email}`} className="break-all font-medium text-paper/85 underline decoration-paper/25 underline-offset-4 transition hover:decoration-paper">
+                <a href={`mailto:${profile.email}`} className="break-all font-medium text-paper/95 underline decoration-paper/40 underline-offset-4 transition hover:decoration-paper">
                   {profile.email}
                 </a>
               </li>
               <li>
-                <a href={profile.phoneHref} className="font-medium text-paper/85 underline decoration-paper/25 underline-offset-4 transition hover:decoration-paper">
+                <a href={profile.phoneHref} className="font-medium text-paper/95 underline decoration-paper/40 underline-offset-4 transition hover:decoration-paper">
                   {profile.phone}
                 </a>
               </li>
-              <li className="text-paper/55">{profile.location}</li>
+              <li className="text-paper/80">{profile.location}</li>
             </ul>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-paper/20 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[.14em] text-paper/70">
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-paper/30 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[.11em] text-paper/85">
               <span className="h-1.5 w-1.5 rounded-full bg-[#7dffb0]" aria-hidden /> Open to DS internships · {profile.year}
             </p>
           </div>
@@ -127,11 +127,11 @@ export default function Footer() {
 
         {/* bottom bar */}
         <div className="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t border-paper/15 pt-5 sm:flex-row sm:items-center">
-          <p className="font-mono text-[9.5px] uppercase leading-relaxed tracking-[.16em] text-paper/40">
+          <p className="font-mono text-[10.5px] uppercase leading-relaxed tracking-[.12em] text-paper/70">
             © {profile.year} {profile.name} · built by hand with React, Vite &amp; Tailwind
           </p>
           <button type="button" onClick={toTop}
-            className="inline-flex items-center gap-2 rounded-full border border-paper/25 px-4 py-2 font-mono text-[9.5px] uppercase tracking-[.16em] text-paper transition hover:-translate-y-0.5 hover:bg-paper hover:text-ink">
+            className="inline-flex items-center gap-2 rounded-full border border-paper/35 px-4 py-2 font-mono text-[10.5px] font-medium uppercase tracking-[.13em] text-paper transition hover:-translate-y-0.5 hover:bg-paper hover:text-ink">
             Back to top <span aria-hidden>↑</span>
           </button>
         </div>

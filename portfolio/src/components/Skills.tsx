@@ -8,7 +8,7 @@ export default function Skills() {
 
   return (
     <PaperCard id="skills" kicker="the toolbox" title="TECHNICAL SKILLS"
-      aside={<>8 groups · Python-first<br /><span className="text-ink/35">used across internships, projects &amp; certifications</span></>}>
+      aside={<>8 groups · Python-first<br /><span className="text-ink/60">used across internships, projects &amp; certifications</span></>}>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {skills.map((group, i) => {
           const dark = i === 0
@@ -24,8 +24,8 @@ export default function Skills() {
                   : 'border border-ink/10 bg-cream/85 text-ink'
               }`}>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[15.5px] font-bold leading-tight tracking-[-.015em]">{group.title}</h3>
-                <span className={`font-mono text-[9px] tracking-[.14em] ${dark ? 'text-paper/45' : 'text-ink/30'}`}>
+                <h3 className="text-[16px] font-bold leading-tight tracking-[-.015em]">{group.title}</h3>
+                <span className={`font-mono text-[10.5px] font-medium tracking-[.12em] ${dark ? 'text-paper/65' : 'text-ink/50'}`}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
               </div>
@@ -33,10 +33,10 @@ export default function Skills() {
               <ul className="mt-3.5 flex flex-wrap gap-1.5">
                 {group.items.map(item => (
                   <li key={item}
-                    className={`rounded-full px-2.5 py-1 font-mono text-[9.5px] font-medium leading-none tracking-[.04em] ${
+                    className={`rounded-full px-2.5 py-1.5 font-mono text-[10.5px] font-medium leading-none tracking-[.02em] ${
                       dark
-                        ? 'border border-paper/20 bg-paper/[.07] text-paper/90'
-                        : 'border border-ink/12 bg-white/80 text-ink/75'
+                        ? 'border border-paper/25 bg-paper/[.08] text-paper/95'
+                        : 'border border-ink/15 bg-white/85 text-ink/80'
                     }`}>
                     {item}
                   </li>

@@ -247,28 +247,28 @@ export function LeftPage({ s }: { s: Spread }) {
       style={{ background: 'linear-gradient(to right, #f4eee1 0%, #f7f2e7 72%, #e2dbcb 92%, #c3bbaa 100%)' }}>
       <div>
         <div className="flex items-start justify-between gap-2">
-          <span className="-rotate-6 rounded-full border-[1.5px] border-dashed border-ink/50 px-2.5 py-1.5 text-center font-mono text-[7px] uppercase leading-[1.35] tracking-[.14em] text-ink/65 md:h-[62px] md:w-[62px] md:rounded-full md:p-0 md:text-[8px] md:leading-[1.5] lg:h-[78px] lg:w-[78px] lg:pt-[21px] lg:text-[9px]"
+          <span className="-rotate-6 rounded-full border-[1.5px] border-dashed border-ink/60 px-2.5 py-1.5 text-center font-mono text-[8px] font-medium uppercase leading-[1.35] tracking-[.1em] text-ink/80 md:h-[62px] md:w-[62px] md:rounded-full md:p-0 md:text-[8.5px] md:leading-[1.5] lg:h-[78px] lg:w-[78px] lg:pt-[21px] lg:text-[9.5px]"
             style={{ display: 'inline-block' }}>
             <span className="hidden md:inline">{s.stamp}<br />CHAPTER {s.stamp}</span>
             <span className="md:hidden">CH {s.stamp}</span>
           </span>
-          <span className="pr-1 pt-1 text-right font-mono text-[7px] uppercase tracking-[.22em] text-ink/40 lg:text-[8px]">Dheeraj Mahapatra<br />Journal · 2026</span>
+          <span className="pr-1 pt-1 text-right font-mono text-[8px] font-medium uppercase leading-snug tracking-[.08em] text-ink/60 lg:text-[9px] lg:tracking-[.12em]">Dheeraj Mahapatra<br />Journal · 2026</span>
         </div>
 
         {s.plate ? (
           <div className="mt-5 rounded-md border border-ink/15 bg-[#d8d3c8] px-4 py-5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_4px_10px_-6px_rgba(0,0,0,.35)] sm:mt-7 sm:px-6 sm:py-7 lg:mt-10 lg:py-9">
-            <p className="font-mono text-[7.5px] uppercase tracking-[.24em] text-ink/45 lg:text-[9px]">This journal belongs to</p>
+            <p className="font-mono text-[9px] font-medium uppercase tracking-[.16em] text-ink/65 lg:text-[10px]">This journal belongs to</p>
             <p className="mt-2 font-serif text-[clamp(24px,3vw,42px)] italic leading-none text-ink">{s.plate.name}</p>
-            <p className="mt-3 font-mono text-[8px] uppercase tracking-[.2em] text-ink/55 lg:text-[10px]">{s.plate.sub}</p>
+            <p className="mt-3 font-mono text-[9.5px] font-medium uppercase tracking-[.14em] text-ink/70 lg:text-[11px]">{s.plate.sub}</p>
           </div>
         ) : (
           <div className="mt-4 sm:mt-5 lg:mt-7">
             <h3 className="font-serif text-[clamp(22px,2.5vw,40px)] italic leading-[1.02] text-ink">{s.title}</h3>
-            <p className="mt-2.5 max-w-[40ch] text-[clamp(10.5px,1vw,15px)] leading-[1.65] text-ink/65 lg:mt-4">{s.note}</p>
+            <p className="mt-2.5 max-w-[40ch] text-[clamp(11.5px,1.02vw,15px)] leading-[1.6] text-ink/80 lg:mt-4">{s.note}</p>
           </div>
         )}
         {s.plate && (
-          <p className="mt-4 max-w-[40ch] text-[clamp(10.5px,1vw,15px)] leading-[1.65] text-ink/65 lg:mt-6">{s.note}</p>
+          <p className="mt-4 max-w-[40ch] text-[clamp(11.5px,1.02vw,15px)] leading-[1.6] text-ink/80 lg:mt-6">{s.note}</p>
         )}
       </div>
 
@@ -276,7 +276,7 @@ export function LeftPage({ s }: { s: Spread }) {
       <div className="relative mt-3">
         <div className="rule-paper pointer-events-none absolute inset-x-0 -top-2 hidden h-[70px] opacity-70 sm:block" aria-hidden />
         <div className="relative flex items-end justify-between gap-2 pt-2">
-          <p className="font-mono text-[7px] uppercase tracking-[.2em] text-ink/45 lg:text-[9px]">
+          <p className="font-mono text-[8.5px] font-medium uppercase leading-snug tracking-[.12em] text-ink/65 lg:text-[9.5px]">
             {s.plate ? 'A WORK IN PROGRESS' : `CHAPTER ${s.stamp} · ${s.title.toUpperCase()}`}
           </p>
           <svg viewBox="0 0 80 26" className="hidden h-5 w-14 text-signal sm:block" fill="none" aria-hidden>
@@ -296,11 +296,11 @@ export function RightPage({ s, total }: { s: Spread; total: number }) {
       <div className="rotate-[1.1deg] bg-[#fdfbf6] p-2 pb-2.5 shadow-[0_12px_20px_-12px_rgba(30,15,0,.5)] ring-1 ring-ink/15 sm:p-2.5">
         <SpreadPhoto s={s} />
       </div>
-      <h4 className="mt-3 font-serif text-[clamp(15px,1.55vw,24px)] font-semibold leading-tight text-ink sm:mt-4">{s.caption}</h4>
-      <p className="mt-1 max-w-[42ch] text-[clamp(10.5px,0.98vw,14px)] leading-[1.6] text-ink/60">{descFor(s)}</p>
+      <h4 className="mt-3 font-serif text-[clamp(16px,1.55vw,24px)] font-semibold leading-tight text-ink sm:mt-4">{s.caption}</h4>
+      <p className="mt-1 max-w-[42ch] text-[clamp(11.5px,1vw,14.5px)] leading-[1.55] text-ink/80">{descFor(s)}</p>
       <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-        <p className="font-mono text-[7px] uppercase tracking-[.18em] text-ink/45 lg:text-[9px]">{s.sub}</p>
-        <span className="font-serif text-[15px] leading-none text-ink/70 lg:text-[20px]">{s.n} <span className="font-mono text-[8px] tracking-[.1em] text-ink/35">/ {String(total).padStart(2, '0')}</span></span>
+        <p className="font-mono text-[8.5px] font-medium uppercase leading-snug tracking-[.1em] text-ink/65 lg:text-[9.5px]">{s.sub}</p>
+        <span className="shrink-0 font-serif text-[16px] leading-none text-ink/80 lg:text-[20px]">{s.n} <span className="font-mono text-[10px] tracking-[.06em] text-ink/60">/ {String(total).padStart(2, '0')}</span></span>
       </div>
     </div>
   )

@@ -9,6 +9,7 @@ export default {
         cream: '#FBF8F1',
         ink: '#141414',
         signal: '#E8341C',
+        'signal-deep': '#B4230F',
         vermilion: '#F2472D',
       },
       fontFamily: {

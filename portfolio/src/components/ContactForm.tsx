@@ -52,10 +52,10 @@ function buildMailto(v: Values): string {
 }
 
 const inputCls = (bad: boolean) =>
-  `w-full rounded-xl border bg-white/85 px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink/35 outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/25 ${
-    bad ? 'border-signal ring-2 ring-signal/15' : 'border-ink/15'
+  `w-full rounded-xl border bg-white/90 px-3.5 py-3 text-[14.5px] text-ink placeholder:text-ink/50 outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/25 ${
+    bad ? 'border-signal ring-2 ring-signal/15' : 'border-ink/20'
   }`
-const labelCls = 'flex items-baseline justify-between gap-2 font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-ink/55'
+const labelCls = 'flex items-baseline justify-between gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[.14em] text-ink/70'
 
 export default function ContactForm() {
   const [values, setValues] = useState<Values>(EMPTY)
@@ -128,10 +128,10 @@ export default function ContactForm() {
       className="rounded-[22px] border border-ink/10 bg-cream p-5 text-ink shadow-[0_24px_44px_-24px_rgba(55,6,0,.75)] sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-hand text-[27px] font-semibold leading-none text-signal">or drop a note</p>
-          <h3 className="mt-1.5 text-[20px] font-extrabold tracking-[-.025em]">Send a message</h3>
+          <p className="font-hand text-[28px] font-semibold leading-none text-signal-deep">or drop a note</p>
+          <h3 className="mt-1.5 text-[21px] font-extrabold tracking-[-.025em]">Send a message</h3>
         </div>
-        <span className="rounded-full border border-ink/15 bg-white/80 px-2.5 py-1 font-mono text-[8.5px] font-semibold uppercase tracking-[.16em] text-ink/50">
+        <span className="rounded-full border border-ink/20 bg-white/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[.12em] text-ink/70">
           ✦ No spam, ever
         </span>
       </div>
@@ -146,48 +146,48 @@ export default function ContactForm() {
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={labelCls}>
-            <span>Name <span className="text-signal" aria-hidden>*</span></span>
-            <span className="font-normal normal-case tracking-normal text-ink/35">required</span>
+            <span>Name <span className="text-signal-deep" aria-hidden>*</span></span>
+            <span className="font-normal normal-case tracking-normal text-ink/60">required</span>
           </label>
           <input ref={nameRef} id="cf-name" name="name" type="text" autoComplete="name" placeholder="Your name"
             required maxLength={LIMITS.name + 20} value={values.name} onChange={onChange('name')} onBlur={onBlur('name')}
             aria-required="true" aria-invalid={!!showErr('name')} aria-describedby={showErr('name') ? 'cf-name-err' : undefined}
             className={`mt-1.5 ${inputCls(!!showErr('name'))}`} />
-          {showErr('name') && <p id="cf-name-err" className="mt-1.5 font-mono text-[9.5px] leading-snug text-signal">▲ {showErr('name')}</p>}
+          {showErr('name') && <p id="cf-name-err" className="mt-1.5 font-mono text-[11px] leading-snug text-signal-deep">▲ {showErr('name')}</p>}
         </div>
 
         <div>
           <label htmlFor="cf-email" className={labelCls}>
-            <span>Email <span className="text-signal" aria-hidden>*</span></span>
-            <span className="font-normal normal-case tracking-normal text-ink/35">so I can reply</span>
+            <span>Email <span className="text-signal-deep" aria-hidden>*</span></span>
+            <span className="font-normal normal-case tracking-normal text-ink/60">so I can reply</span>
           </label>
           <input ref={emailRef} id="cf-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com"
             required value={values.email} onChange={onChange('email')} onBlur={onBlur('email')}
             aria-required="true" aria-invalid={!!showErr('email')} aria-describedby={showErr('email') ? 'cf-email-err' : undefined}
             className={`mt-1.5 ${inputCls(!!showErr('email'))}`} />
-          {showErr('email') && <p id="cf-email-err" className="mt-1.5 font-mono text-[9.5px] leading-snug text-signal">▲ {showErr('email')}</p>}
+          {showErr('email') && <p id="cf-email-err" className="mt-1.5 font-mono text-[11px] leading-snug text-signal-deep">▲ {showErr('email')}</p>}
         </div>
       </div>
 
       <div className="mt-4">
         <label htmlFor="cf-message" className={labelCls}>
-          <span>Message <span className="text-signal" aria-hidden>*</span></span>
-          <span className="font-normal normal-case tracking-normal text-ink/35">{values.message.length} / {LIMITS.message.toLocaleString()}</span>
+          <span>Message <span className="text-signal-deep" aria-hidden>*</span></span>
+          <span className="font-normal normal-case tracking-normal text-ink/60">{values.message.length} / {LIMITS.message.toLocaleString()}</span>
         </label>
         <textarea ref={messageRef} id="cf-message" name="message" rows={4} placeholder="A role, a project, or just a dataset worth poking at…"
           required value={values.message} onChange={onChange('message')} onBlur={onBlur('message')}
           aria-required="true" aria-invalid={!!showErr('message')} aria-describedby={showErr('message') ? 'cf-message-err' : undefined}
           className={`mt-1.5 resize-y leading-relaxed ${inputCls(!!showErr('message'))}`} />
-        {showErr('message') && <p id="cf-message-err" className="mt-1.5 font-mono text-[9.5px] leading-snug text-signal">▲ {showErr('message')}</p>}
+        {showErr('message') && <p id="cf-message-err" className="mt-1.5 font-mono text-[11px] leading-snug text-signal-deep">▲ {showErr('message')}</p>}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <button type="submit" disabled={busy} aria-busy={sending}
-          className="cf-submit group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-mono text-[10px] font-semibold uppercase tracking-[.16em] text-paper transition duration-300 hover:-translate-y-0.5 hover:bg-signal disabled:cursor-wait disabled:opacity-60">
+          className="cf-submit group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[.13em] text-paper transition duration-300 hover:-translate-y-0.5 hover:bg-signal-deep disabled:cursor-wait disabled:opacity-60">
           {sending ? 'Sending…' : ENDPOINT ? 'Send message' : 'Open email draft'}
           <span aria-hidden className="transition-transform group-hover:translate-x-0.5">{ENDPOINT ? '↗' : '✉'}</span>
         </button>
-        <p className="max-w-[34ch] font-mono text-[9px] uppercase leading-relaxed tracking-[.12em] text-ink/45">
+        <p className="max-w-[36ch] font-mono text-[10px] uppercase leading-relaxed tracking-[.08em] text-ink/65">
           {ENDPOINT
             ? 'Delivered through the site’s form endpoint.'
             : 'Opens your mail app with the message ready to send — nothing leaves this page.'}
@@ -197,30 +197,30 @@ export default function ContactForm() {
       {/* status / result region */}
       <div aria-live="polite" role="status">
         {status.kind === 'fix' && (
-          <p className="mt-4 rounded-xl border border-signal/30 bg-signal/[.07] px-3.5 py-2.5 font-mono text-[10px] leading-relaxed text-ink/80">
+          <p className="mt-4 rounded-xl border border-signal/30 bg-signal/[.07] px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-ink/85">
             ▲ Almost — fix the highlighted field{Object.keys(liveErrors).length === 1 ? '' : 's'} above and try again.
           </p>
         )}
         {status.kind === 'sent' && (
           <div className="mt-4 rounded-xl border border-ink/15 bg-ink px-3.5 py-3 text-paper">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[.16em] text-[#7dffb0]">● Message sent</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-paper/85">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[.13em] text-[#7dffb0]">● Message sent</p>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-paper/90">
               Thanks {status.name.split(' ')[0]} — your message is on its way. I’ll reply to {status.email} as soon as I can.
             </p>
           </div>
         )}
         {status.kind === 'mailto' && (
           <div className="mt-4 rounded-xl border border-signal/35 bg-signal/[.07] px-3.5 py-3">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[.16em] text-signal">✉ One more step</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-ink/80">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[.13em] text-signal-deep">✉ One more step</p>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/85">
               Your email app should now be open with this message ready to send — <strong>press Send there</strong> and it lands in my inbox.
               Nothing has been sent from this page yet.
             </p>
-            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9.5px] uppercase tracking-[.12em]">
-              <a href={status.href} className="font-semibold text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal">
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10.5px] uppercase tracking-[.08em]">
+              <a href={status.href} className="font-semibold text-signal-deep underline decoration-signal/45 underline-offset-4 hover:decoration-signal-deep">
                 Open the draft again ↗
               </a>
-              <a href={`mailto:${profile.email}`} className="text-ink/60 underline decoration-ink/25 underline-offset-4 hover:text-ink">
+              <a href={`mailto:${profile.email}`} className="text-ink/70 underline decoration-ink/35 underline-offset-4 hover:text-ink">
                 Or email {profile.email}
               </a>
             </p>
@@ -228,12 +228,12 @@ export default function ContactForm() {
         )}
         {status.kind === 'error' && (
           <div className="mt-4 rounded-xl border border-signal/40 bg-signal/[.08] px-3.5 py-3">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[.16em] text-signal">▲ Couldn’t send that</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-ink/80">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[.13em] text-signal-deep">▲ Couldn’t send that</p>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/85">
               {status.message.charAt(0).toUpperCase() + status.message.slice(1)}. Please try again in a moment, or{' '}
-              <a href={buildMailto(values)} className="font-semibold text-signal underline decoration-signal/40 underline-offset-4">open an email draft instead</a>{' '}
+              <a href={buildMailto(values)} className="font-semibold text-signal-deep underline decoration-signal/45 underline-offset-4">open an email draft instead</a>{' '}
               — or write straight to{' '}
-              <a href={`mailto:${profile.email}`} className="font-semibold text-signal underline decoration-signal/40 underline-offset-4">{profile.email}</a>.
+              <a href={`mailto:${profile.email}`} className="font-semibold text-signal-deep underline decoration-signal/45 underline-offset-4">{profile.email}</a>.
             </p>
           </div>
         )}

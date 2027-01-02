@@ -23,7 +23,7 @@ const SECTIONS: NavSection[] = [
 const MENU_LINKS = SECTIONS.filter(s => s.id !== 'footer')
 
 const pill = (dark: boolean, primary = false) =>
-  `pointer-events-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[.13em] transition duration-300 hover:-translate-y-0.5 sm:px-3 sm:text-[10px] sm:tracking-[.14em] ${
+  `pointer-events-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[.11em] transition duration-300 hover:-translate-y-0.5 sm:px-3 sm:text-[10.5px] sm:tracking-[.11em] ${
     dark
       ? 'border-paper/70 bg-[#141414]/25 text-paper shadow-[2px_2px_0_rgba(0,0,0,.35)] backdrop-blur-sm hover:bg-paper hover:text-ink'
       : 'border-ink/70 bg-paper/75 text-ink shadow-[2px_2px_0_rgba(20,20,20,.85)] backdrop-blur-sm hover:bg-ink hover:text-paper'
@@ -224,7 +224,7 @@ export default function TopBar() {
           >
             <span className="text-signal" aria-hidden>✦</span>
             <span>{profile.year}</span>
-            <span className={`text-[9px] transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden>▾</span>
+            <span className={`text-[10px] transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden>▾</span>
           </button>
 
           <AnimatePresence>
@@ -239,7 +239,7 @@ export default function TopBar() {
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 className="no-scrollbar absolute right-0 top-full mt-3 max-h-[calc(100vh-6rem)] w-[292px] max-w-[calc(100vw-2rem)] origin-top-right overflow-y-auto rounded-2xl border border-ink/15 bg-cream p-2.5 text-ink shadow-card"
               >
-                <p className="px-2 pb-1 pt-1 font-mono text-[9px] tracking-[.2em] opacity-50">SECTIONS</p>
+                <p className="px-2 pb-1 pt-1 font-mono text-[10px] font-medium tracking-[.16em] text-ink/70">SECTIONS</p>
                 {MENU_LINKS.map((s, i) => (
                   <a
                     key={s.id}
@@ -251,11 +251,11 @@ export default function TopBar() {
                     }`}
                   >
                     <span>{s.menu}</span>
-                    <span className="font-mono text-[9px] tracking-[.14em] opacity-40">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-[10px] tracking-[.12em] text-ink/60">{String(i + 1).padStart(2, '0')}</span>
                   </a>
                 ))}
 
-                <p className="px-2 pb-1 pt-3 font-mono text-[9px] tracking-[.2em] opacity-50">HERO CHAPTERS</p>
+                <p className="px-2 pb-1 pt-3 font-mono text-[10px] font-medium tracking-[.16em] text-ink/70">HERO CHAPTERS</p>
                 <div className="grid grid-cols-2 gap-1">
                   {chapters.map((c, i) => (
                     <button
@@ -265,7 +265,7 @@ export default function TopBar() {
                         setOpen(false)
                         window.dispatchEvent(new CustomEvent('hero-jump', { detail: i }))
                       }}
-                      className="rounded-lg px-2 py-1.5 text-left font-mono text-[10px] transition hover:translate-x-0.5 hover:bg-ink hover:text-paper"
+                      className="rounded-lg px-2 py-1.5 text-left font-mono text-[10.5px] transition hover:translate-x-0.5 hover:bg-ink hover:text-paper"
                     >
                       {String(i + 1).padStart(2, '0')} · {c.label}
                     </button>
@@ -276,7 +276,7 @@ export default function TopBar() {
                   href={profile.resume}
                   download={profile.resumeFileName}
                   onClick={() => setOpen(false)}
-                  className="mt-3 flex items-center justify-between rounded-xl border border-ink/15 bg-white px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[.14em] transition hover:border-ink hover:bg-ink hover:text-paper"
+                  className="mt-3 flex items-center justify-between rounded-xl border border-ink/15 bg-white px-3 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[.11em] transition hover:border-ink hover:bg-ink hover:text-paper"
                 >
                   <span>Download résumé</span>
                   <span aria-hidden>PDF ↓</span>
