@@ -184,7 +184,7 @@ export default function TopBar() {
         {!signature && (
           <div className="pointer-events-none relative z-0 hidden min-w-0 flex-1 justify-center px-2 md:flex">
             <div className="max-w-full overflow-hidden">
-              <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence initial={false}>
                 <motion.span
                   key={active.id}
                   initial={reduced ? false : { opacity: 0, y: 8 }}
