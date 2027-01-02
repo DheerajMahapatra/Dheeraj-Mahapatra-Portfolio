@@ -25,12 +25,12 @@ export function ridge(seed: number, n = 84): [number, number][] {
   const peakX = 44 + ((seed * 7) % 13)
   return Array.from({ length: n + 1 }, (_, i) => {
     const x = (i / n) * 100
-    const peak = 10.5 * Math.exp(-Math.pow((x - peakX) / 17, 2))
-    const shoulder = 3.4 * Math.exp(-Math.pow((x - (peakX + 30)) / 11, 2))
-    const hill = 2.6 * Math.exp(-Math.pow((x - (peakX - 36)) / 12, 2))
+    const peak = 13 * Math.exp(-Math.pow((x - peakX) / 17, 2))
+    const shoulder = 4.2 * Math.exp(-Math.pow((x - (peakX + 30)) / 11, 2))
+    const hill = 3.2 * Math.exp(-Math.pow((x - (peakX - 36)) / 12, 2))
     const waves = 1.15 * Math.sin(x / 4.4 + seed) + 0.55 * Math.sin(x / 1.7 + seed * 2)
     const tear = (r() - 0.5) * 2.4 * (i === 0 || i === n ? 0.3 : 1)
-    return [x, 21.5 - peak - shoulder - hill + waves + tear]
+    return [x, 27 - peak - shoulder - hill + waves + tear]
   })
 }
 
