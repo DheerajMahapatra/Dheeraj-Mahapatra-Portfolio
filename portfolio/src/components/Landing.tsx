@@ -1,6 +1,7 @@
-import { Fragment, useMemo } from 'react'
+import { forwardRef, Fragment, memo, useImperativeHandle, useRef } from 'react'
 import { mascot, type Chapter } from '../data/portfolioData'
 import { LANDING_RIDGE } from '../data/landingRidge'
+import { applySceneLayer, setStyle, type SceneAnimState, type SceneHandle, type StyleCache } from '../lib/sceneAnim'
 import { CLUSTERS, ClusterArt, type ClusterDef } from './LandingArt'
 import { CornerCurl } from './PaperBits'
 
@@ -51,7 +52,7 @@ const CHAIN: Record<string, { x: number; y: number; s: number; r: number }> = {
 }
 const CONVERGE_DELAY: Record<string, number> = { R: 0, L: 0.002, I: 0.002, F: 0.004, O1: 0.002, P: 0.006, O3: 0.008, O2: 0.01 }
 
-function clusterPose(c: ClusterDef, q: number): { t: string; o: number } | null {
+function clusterPose(c: ClusterDef, q: number): { x: number; y: number; r: number; s: number; o: number } | null {
   const ch = CHAIN[c.key]
   const t0 = Math.max(SW0 + 0.03, qAtDotX(ch.x + 4.5))
   const a = clamp01((q - t0) / 0.045)
@@ -77,7 +78,7 @@ function clusterPose(c: ClusterDef, q: number): { t: string; o: number } | null 
       tx = lerp(mx, fx, u2); ty = lerp(my, fy, u2); sc = lerp(msc, 1, u2)
     }
   }
-  return { t: `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(3)})`, o: clamp01(a * 1.6) }
+  return { x: tx, y: ty, r: rot, s: sc, o: clamp01(a * 1.6) }
 }
 
 /* ── mountain silhouette (sampled ridge profile, stage coordinates) ── */
@@ -95,127 +96,221 @@ const whiteLine = LANDING_RIDGE.map(([x, y], i) => {
 }).join(' ')
 const whitePoly = `0,600 ${whiteLine} 100,600`
 
+const STAGE_CLUSTERS = CLUSTERS.map(c => ({ c, cx: c.x + c.w / 2, cy: c.y + c.h / 2 }))
+
 export interface LandingProps {
   ch: Chapter
-  /** intro progress, 0 → 1 (1 = settled landing) */
-  q?: number
-  wordOpacity?: number
-  mascotOpacity?: number
-  tagsOpacity?: number
-  enter?: number
-  leave?: number
+  /** true while the auto intro plays; false renders the resting landing */
+  live?: boolean
 }
 
 /**
  * Landing chapter — the reference-style hero: red halftone collage letters
  * spelling PORTFOLIO around the die-cut sticker, hand lettering, a torn red
- * mountain and handwritten tags. It also carries its own auto-playing intro
- * (delivered dot → sweeping collage chain → letters → sticker → mountain),
- * so the intro's last frame is exactly the chapter's resting state.
+ * mountain and handwritten tags. It carries the auto-playing intro (delivered
+ * dot → sweeping collage chain → letters → sticker → mountain). The intro is
+ * updated imperatively through `apply()` so its frames never re-render React.
  */
-export default function Landing({ ch, q = 1, wordOpacity = 1, mascotOpacity = 1, tagsOpacity = 1, enter = 1, leave = 0 }: LandingProps) {
-  const live = q < 1
+const Landing = forwardRef<SceneHandle, LandingProps>(function Landing({ ch, live = false }, ref) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const innerRef = useRef<HTMLDivElement>(null)
+  const mountainRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const lettersRef = useRef<SVGSVGElement>(null)
+  const clusterRefs = useRef<(SVGGElement | null)[]>([])
+  const craftRef = useRef<HTMLSpanElement>(null)
+  const shadowRef = useRef<HTMLDivElement>(null)
+  const mascotRef = useRef<HTMLDivElement>(null)
+  const mascotImgRef = useRef<HTMLImageElement>(null)
+  const dotRef = useRef<HTMLSpanElement>(null)
+  const curlLRef = useRef<SVGSVGElement>(null)
+  const curlRRef = useRef<SVGSVGElement>(null)
+  const starLRef = useRef<HTMLLIElement>(null)
+  const starRRef = useRef<HTMLLIElement>(null)
+  const tagRefs = useRef<(HTMLLIElement | null)[]>([])
+  const divRefs = useRef<(HTMLLIElement | null)[]>([])
+  const cache = useRef<StyleCache>({})
 
-  const stageT = `translate(-50%, -50%) translateY(${((1 - enter) * 44 - leave * 34).toFixed(1)}px) scale(${(0.94 + 0.06 * enter - 0.03 * leave).toFixed(3)})`
+  const tagCount = ch.tags.length
 
-  /* intro dials */
-  const dot = dotPose(q)
-  const mIn = clamp01((q - 0.585) / 0.055)
-  const mGrow = easeOutCubic(clamp01((q - 0.585) / 0.22))
-  const mColor = easeInOut(clamp01((q - 0.765) / 0.115))
-  const mGray = 1 - mColor
-  const mScale = 0.3 + 0.7 * mGrow
-  const shadowOp = clamp01((q - 0.6) / 0.06) * (1 - clamp01((q - 0.735) / 0.075)) * 0.75
-  const craftIn = easeOutCubic(clamp01((q - 0.6) / 0.07))
-  const mRise = easeOutBack(clamp01((q - 0.7) / 0.175), 1.0)
-  const mSx = 0.42 + 0.58 * mRise
-  const mY = (1 - mRise) * 58
-  const curlIn = easeOutCubic(clamp01((q - 0.72) / 0.14))
-  const introTag = (k: number) => easeOutCubic(clamp01((q - (0.8 + k * 0.022)) / 0.06))
-  const introEdge = easeOutCubic(clamp01((q - 0.79) / 0.06))
+  useImperativeHandle(ref, () => ({
+    apply(a: SceneAnimState) {
+      const c = cache.current
+      applySceneLayer(c, rootRef.current, innerRef.current, a.sheet, a.sheetY)
 
-  const clusters = useMemo(() => CLUSTERS.map(c => ({ c, cx: c.x + c.w / 2, cy: c.y + c.h / 2 })), [])
+      const liveNow = a.live
+      const q = clamp01(a.landingQ)
+      const enter = clamp01(a.enter)
+      const leave = clamp01(a.leave)
+      const wordOp = clamp01(a.wordOpacity)
+      const tagsOp = clamp01(a.tagsOpacity)
+      const mascotOp = clamp01(a.artOpacity)
+
+      // scroll-driven transform shared by intro + leaving
+      const stageT = `translate3d(-50%, -50%, 0) translate3d(0, ${((1 - enter) * 44 - leave * 34).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * enter - 0.03 * leave).toFixed(3)})`
+      setStyle(c, 'stage-t', stageRef.current, 'transform', stageT)
+      setStyle(c, 'letters-o', lettersRef.current, 'opacity', wordOp.toFixed(3))
+
+      if (liveNow) {
+        /* ── auto intro dials ── */
+        const dot = dotPose(q)
+        const mIn = clamp01((q - 0.585) / 0.055)
+        const mGrow = easeOutCubic(clamp01((q - 0.585) / 0.22))
+        const mColor = easeInOut(clamp01((q - 0.765) / 0.115))
+        const mGray = 1 - mColor
+        const mScale = 0.3 + 0.7 * mGrow
+        const shadowOp = clamp01((q - 0.6) / 0.06) * (1 - clamp01((q - 0.735) / 0.075)) * 0.75
+        const craftIn = easeOutCubic(clamp01((q - 0.6) / 0.07))
+        const mRise = easeOutBack(clamp01((q - 0.7) / 0.175), 1.0)
+        const mSx = 0.42 + 0.58 * mRise
+        const mY = (1 - mRise) * 58
+        const curlIn = easeOutCubic(clamp01((q - 0.72) / 0.14))
+        const introTag = (k: number) => easeOutCubic(clamp01((q - (0.8 + k * 0.022)) / 0.06))
+        const introEdge = easeOutCubic(clamp01((q - 0.79) / 0.06))
+
+        setStyle(c, 'mt-t', mountainRef.current, 'transform', `translateX(-50%) translateY(${mY.toFixed(2)}%) scaleX(${mSx.toFixed(4)})`)
+        setStyle(c, 'craft-o', craftRef.current, 'opacity', (craftIn * wordOp).toFixed(3))
+        setStyle(c, 'craft-t', craftRef.current, 'transform', `rotate(-4deg) translate3d(0, ${((1 - craftIn) * 9).toFixed(1)}px, 0)`)
+        setStyle(c, 'shadow-o', shadowRef.current, 'opacity', shadowOp.toFixed(3))
+        setStyle(c, 'mascot-o', mascotRef.current, 'opacity', (mIn * mascotOp).toFixed(3))
+        setStyle(c, 'mascot-t', mascotRef.current, 'transform', `translateX(-50%) scale(${mScale.toFixed(4)})`)
+        setStyle(c, 'mimg-f', mascotImgRef.current, 'filter',
+          `grayscale(${(mGray * 100).toFixed(1)}%) contrast(${(1 + 0.07 * mGray).toFixed(3)}) brightness(${(1 - 0.03 * mGray).toFixed(3)})`)
+        setStyle(c, 'curl-l', curlLRef.current, 'opacity', curlIn.toFixed(3))
+        setStyle(c, 'curl-r', curlRRef.current, 'opacity', curlIn.toFixed(3))
+
+        if (dotRef.current) {
+          setStyle(c, 'dot-l', dotRef.current, 'left', `${dot.x.toFixed(2)}%`)
+          setStyle(c, 'dot-t', dotRef.current, 'top', `${dot.y.toFixed(2)}%`)
+          setStyle(c, 'dot-o', dotRef.current, 'opacity', dot.o.toFixed(3))
+          setStyle(c, 'dot-s', dotRef.current, 'transform', `translate(-50%, -50%) scale(${dot.s.toFixed(3)})`)
+        }
+
+        // handwritten tags
+        setStyle(c, 'tag-sl', starLRef.current, 'opacity', (introEdge * 0.9 * tagsOp).toFixed(3))
+        setStyle(c, 'tag-sr', starRRef.current, 'opacity', (introEdge * 0.9 * tagsOp).toFixed(3))
+        for (let k = 0; k < tagCount; k++) {
+          const it = introTag(k)
+          const o = it * tagsOp
+          const el = tagRefs.current[k]
+          setStyle(c, `tag-o${k}`, el, 'opacity', o.toFixed(3))
+          setStyle(c, `tag-t${k}`, el, 'transform', `translate3d(0, ${((1 - it) * 10).toFixed(1)}px, 0)`)
+          const dv = divRefs.current[k]
+          if (dv) setStyle(c, `tag-d${k}`, dv, 'opacity', (it * 0.55 * tagsOp).toFixed(3))
+        }
+
+        // collage letters (composited transforms on the cluster groups)
+        c['clusters-live'] = '1'
+        for (let i = 0; i < STAGE_CLUSTERS.length; i++) {
+          const g = clusterRefs.current[i]
+          if (!g) continue
+          const pose = clusterPose(STAGE_CLUSTERS[i].c, q)
+          if (!pose) {
+            setStyle(c, `cl-o${i}`, g, 'opacity', '0')
+            setStyle(c, `cl-v${i}`, g, 'visibility', 'hidden')
+          } else {
+            setStyle(c, `cl-o${i}`, g, 'opacity', pose.o.toFixed(3))
+            setStyle(c, `cl-v${i}`, g, 'visibility', 'visible')
+            setStyle(c, `cl-t${i}`, g, 'transform',
+              `translate(${pose.x.toFixed(2)}px, ${pose.y.toFixed(2)}px) rotate(${pose.r.toFixed(2)}deg) scale(${pose.s.toFixed(4)})`)
+          }
+        }
+      } else {
+        /* ── resting landing (scroll-out only) ── */
+        if (c['clusters-live'] !== '0') {
+          c['clusters-live'] = '0'
+          for (let i = 0; i < STAGE_CLUSTERS.length; i++) {
+            const g = clusterRefs.current[i]
+            if (!g) continue
+            g.style.transform = ''
+            g.style.opacity = ''
+            g.style.visibility = ''
+            delete c[`cl-t${i}`]; delete c[`cl-o${i}`]; delete c[`cl-v${i}`]
+          }
+        }
+        setStyle(c, 'mt-t', mountainRef.current, 'transform', 'translateX(-50%) translateY(0%) scaleX(1)')
+        setStyle(c, 'craft-o', craftRef.current, 'opacity', wordOp.toFixed(3))
+        setStyle(c, 'craft-t', craftRef.current, 'transform', 'rotate(-4deg) translate3d(0, 0px, 0)')
+        setStyle(c, 'shadow-o', shadowRef.current, 'opacity', '0')
+        setStyle(c, 'mascot-o', mascotRef.current, 'opacity', mascotOp.toFixed(3))
+        setStyle(c, 'mascot-t', mascotRef.current, 'transform', 'translateX(-50%) scale(1)')
+        setStyle(c, 'mimg-f', mascotImgRef.current, 'filter', '')
+        setStyle(c, 'curl-l', curlLRef.current, 'opacity', '1')
+        setStyle(c, 'curl-r', curlRRef.current, 'opacity', '1')
+        if (dotRef.current) setStyle(c, 'dot-o', dotRef.current, 'opacity', '0')
+        setStyle(c, 'tag-sl', starLRef.current, 'opacity', (0.9 * tagsOp).toFixed(3))
+        setStyle(c, 'tag-sr', starRRef.current, 'opacity', (0.9 * tagsOp).toFixed(3))
+        for (let k = 0; k < tagCount; k++) {
+          const el = tagRefs.current[k]
+          setStyle(c, `tag-o${k}`, el, 'opacity', tagsOp.toFixed(3))
+          setStyle(c, `tag-t${k}`, el, 'transform', 'translate3d(0, 0px, 0)')
+          const dv = divRefs.current[k]
+          if (dv) setStyle(c, `tag-d${k}`, dv, 'opacity', (0.55 * tagsOp).toFixed(3))
+        }
+      }
+    },
+  }))
 
   return (
-    <div className={`landing absolute inset-0 overflow-hidden paper-surface ${live ? 'is-live' : ''}`} data-landing={live ? 'intro' : 'ready'}>
-      {/* torn red mountain, rising from the bottom */}
-      <div className="land-mountain" aria-hidden style={live ? { transform: `translateY(${mY.toFixed(2)}%) scaleX(${mSx.toFixed(4)})` } : undefined}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="land-mountain-svg">
-          <defs>
-            <linearGradient id="land-mt-grad" gradientUnits="userSpaceOnUse" x1="12" y1="66" x2="46" y2="104">
-              <stop offset="0" stopColor="#f14a2c" />
-              <stop offset=".45" stopColor="#e8341c" />
-              <stop offset="1" stopColor="#c4240f" />
-            </linearGradient>
-          </defs>
-          <polygon points={whitePoly} fill="rgba(40,15,5,.28)" transform="translate(0 0.7)" />
-          <polygon points={whitePoly} fill="#f8f3e9" />
-          <polygon points={redPoly} fill="url(#land-mt-grad)" />
-          <polyline points={ridgeLine} fill="none" stroke="rgba(255,255,255,.85)" strokeWidth="2.2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-        </svg>
-      </div>
-
-      {/* stage: collage letters + hand lettering + sticker */}
-      <div className="land-stage" style={{ transform: stageT }}>
-        <svg viewBox="0 0 1720 994" className="land-letters" aria-hidden style={{ opacity: wordOpacity }}>
-          {clusters.map(({ c, cx, cy }) => {
-            if (!live) {
-              return (
-                <g key={c.key} transform={`translate(${cx} ${cy})`}>
-                  <ClusterArt c={c} idBase="land" />
-                </g>
-              )
-            }
-            const p = clusterPose(c, q)
-            if (!p) return null
-            return (
-              <g key={c.key} transform={p.t} opacity={p.o}>
-                <ClusterArt c={c} idBase="land" />
-              </g>
-            )
-          })}
-        </svg>
-
-        <span className="land-craft" aria-hidden
-          style={{ opacity: craftIn * wordOpacity, transform: `rotate(-4deg) translateY(${((1 - craftIn) * 9).toFixed(1)}px)` }}>
-          {ch.script}
-        </span>
-
-        <div className="land-mshadow" aria-hidden style={{ opacity: shadowOp }} />
-
-        <div className="land-mascot"
-          style={{
-            opacity: mIn * mascotOpacity,
-            transform: `translateX(-50%) scale(${(live ? mScale : 1).toFixed(4)})`,
-          }}>
-          <img src={mascot.src} alt="" draggable={false} decoding="async" className="land-mascot-img"
-            style={live ? { filter: `grayscale(${(mGray * 100).toFixed(1)}%) contrast(${(1 + 0.07 * mGray).toFixed(3)}) brightness(${(1 - 0.03 * mGray).toFixed(3)})` } : undefined} />
+    <div ref={rootRef} data-landing={live ? 'intro' : 'ready'} className="hero-layer absolute inset-0 isolate">
+      <div ref={innerRef} className={`landing absolute inset-0 overflow-hidden paper-surface ${live ? 'is-live' : ''}`}>
+        {/* torn red mountain, rising from the bottom */}
+        <div ref={mountainRef} className="land-mountain" aria-hidden>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="land-mountain-svg">
+            <defs>
+              <linearGradient id="land-mt-grad" gradientUnits="userSpaceOnUse" x1="12" y1="66" x2="46" y2="104">
+                <stop offset="0" stopColor="#f14a2c" />
+                <stop offset=".45" stopColor="#e8341c" />
+                <stop offset="1" stopColor="#c4240f" />
+              </linearGradient>
+            </defs>
+            <polygon points={whitePoly} fill="rgba(40,15,5,.28)" transform="translate(0 0.7)" />
+            <polygon points={whitePoly} fill="#f8f3e9" />
+            <polygon points={redPoly} fill="url(#land-mt-grad)" />
+            <polyline points={ridgeLine} fill="none" stroke="rgba(255,255,255,.85)" strokeWidth="2.2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+          </svg>
         </div>
 
-        {live && dot.o > 0.01 && (
-          <span className="intro-dot land-dot" data-intro-dot aria-hidden
-            style={{ left: `${dot.x.toFixed(2)}%`, top: `${dot.y.toFixed(2)}%`, opacity: dot.o, transform: `translate(-50%, -50%) scale(${dot.s.toFixed(3)})` }} />
-        )}
-      </div>
+        {/* stage: collage letters + hand lettering + sticker */}
+        <div ref={stageRef} className="land-stage">
+          <svg ref={lettersRef} viewBox="0 0 1720 994" className="land-letters" aria-hidden>
+            {STAGE_CLUSTERS.map(({ c, cx, cy }, i) => (
+              <g key={c.key} ref={el => { clusterRefs.current[i] = el }} className="land-cluster"
+                transform={`translate(${cx} ${cy})`} opacity={1}>
+                <ClusterArt c={c} idBase="land" />
+              </g>
+            ))}
+          </svg>
 
-      {/* curled paper corners */}
-      <CornerCurl side="l" style={live ? { opacity: curlIn } : undefined} />
-      <CornerCurl side="r" style={live ? { opacity: curlIn } : undefined} />
+          <span ref={craftRef} className="land-craft" aria-hidden>{ch.script}</span>
 
-      {/* handwritten tags at the very bottom */}
-      <ul className="land-tags" style={{ color: '#f6f1e7', textShadow: '0 1px 3px rgba(90,10,0,.5)' }}>
-        <li aria-hidden className="text-[.62em]" style={{ opacity: introEdge * 0.9 * tagsOpacity }}>✦</li>
-        {ch.tags.map((t, k) => {
-          const o = (live ? introTag(k) : 1) * tagsOpacity
-          return (
+          <div ref={shadowRef} className="land-mshadow" aria-hidden style={{ opacity: 0 }} />
+
+          <div ref={mascotRef} className="land-mascot">
+            <img ref={mascotImgRef} src={mascot.src} alt="" draggable={false} decoding="async" className="land-mascot-img" />
+          </div>
+
+          {live && <span ref={dotRef} className="intro-dot land-dot" data-intro-dot aria-hidden />}
+        </div>
+
+        {/* curled paper corners */}
+        <CornerCurl ref={curlLRef} side="l" />
+        <CornerCurl ref={curlRRef} side="r" />
+
+        {/* handwritten tags at the very bottom */}
+        <ul className="land-tags" style={{ color: '#f6f1e7', textShadow: '0 1px 3px rgba(90,10,0,.5)' }}>
+          <li ref={starLRef} aria-hidden className="text-[.62em]" style={{ opacity: 0.9 }}>✦</li>
+          {ch.tags.map((t, k) => (
             <Fragment key={t}>
-              {k > 0 && <li aria-hidden className="mx-0.5 h-[1.05em] w-px bg-current sm:mx-1.5" style={{ opacity: (live ? introTag(k) : 1) * 0.55 * tagsOpacity }} />}
-              <li className="whitespace-nowrap" style={{ opacity: o, transform: `translateY(${((1 - (live ? introTag(k) : 1)) * 10).toFixed(1)}px)` }}>{t}</li>
+              {k > 0 && <li ref={el => { divRefs.current[k] = el }} aria-hidden className="mx-0.5 h-[1.05em] w-px bg-current sm:mx-1.5" style={{ opacity: 0.55 }} />}
+              <li ref={el => { tagRefs.current[k] = el }} className="whitespace-nowrap">{t}</li>
             </Fragment>
-          )
-        })}
-        <li aria-hidden className="text-[.62em]" style={{ opacity: introEdge * 0.9 * tagsOpacity }}>✦</li>
-      </ul>
+          ))}
+          <li ref={starRRef} aria-hidden className="text-[.62em]" style={{ opacity: 0.9 }}>✦</li>
+        </ul>
+      </div>
     </div>
   )
-}
+})
+
+export default memo(Landing)

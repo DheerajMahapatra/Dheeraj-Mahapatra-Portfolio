@@ -1,5 +1,4 @@
-import type { CSSProperties } from 'react'
-import { useMemo } from 'react'
+import { forwardRef, useMemo, type CSSProperties } from 'react'
 import { ridge, ridgePoints } from '../lib/torn'
 
 /* ── permanent torn-paper "mountain" at the bottom ──────────── */
@@ -25,19 +24,19 @@ export function Mound({ seed, red }: { seed: number; red: boolean }) {
 }
 
 /* ── curled white flap at a bottom corner of the screen ─────── */
-export function CornerCurl({ side, style }: { side: 'l' | 'r'; style?: CSSProperties }) {
+export const CornerCurl = forwardRef<SVGSVGElement, { side: 'l' | 'r'; style?: CSSProperties }>(function CornerCurl({ side, style }, ref) {
   return (
-    <svg viewBox="0 0 110 86" aria-hidden style={style}
-      className={`pointer-events-none absolute bottom-0 z-[6] h-[8.5vh] max-h-[96px] min-h-[52px] w-auto ${side === 'l' ? 'left-0' : 'right-0 -scale-x-100'}`}>
-      <defs>
-        <linearGradient id={`curl-grad-${side}`} x1="0" y1="1" x2="0.9" y2="0">
-          <stop offset="0" stopColor="#cfc7b8" /><stop offset=".4" stopColor="#ffffff" /><stop offset="1" stopColor="#f6f2ea" />
-        </linearGradient>
-      </defs>
-      <path d="M0 86 C 0 54, 18 22, 60 0 C 38 26, 26 56, 24 86 Z" fill={`url(#curl-grad-${side})`} />
-      <path d="M24 86 C 26 56, 38 26, 60 0 C 52 32, 50 60, 54 86 Z" fill="rgba(60,40,20,.22)" />
-      <path d="M0 86 C 0 54, 18 22, 60 0" fill="none" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M24 86 C 26 56, 38 26, 60 0" fill="none" stroke="rgba(255,255,255,.8)" strokeWidth="2" strokeLinecap="round" />
-    </svg>
+  <svg ref={ref} viewBox="0 0 110 86" aria-hidden style={style}
+    className={`pointer-events-none absolute bottom-0 z-[6] h-[8.5vh] max-h-[96px] min-h-[52px] w-auto ${side === 'l' ? 'left-0' : 'right-0 -scale-x-100'}`}>
+    <defs>
+      <linearGradient id={`curl-grad-${side}`} x1="0" y1="1" x2="0.9" y2="0">
+        <stop offset="0" stopColor="#cfc7b8" /><stop offset=".4" stopColor="#ffffff" /><stop offset="1" stopColor="#f6f2ea" />
+      </linearGradient>
+    </defs>
+    <path d="M0 86 C 0 54, 18 22, 60 0 C 38 26, 26 56, 24 86 Z" fill={`url(#curl-grad-${side})`} />
+    <path d="M24 86 C 26 56, 38 26, 60 0 C 52 32, 50 60, 54 86 Z" fill="rgba(60,40,20,.22)" />
+    <path d="M0 86 C 0 54, 18 22, 60 0" fill="none" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" />
+    <path d="M24 86 C 26 56, 38 26, 60 0" fill="none" stroke="rgba(255,255,255,.8)" strokeWidth="2" strokeLinecap="round" />
+  </svg>
   )
-}
+})
