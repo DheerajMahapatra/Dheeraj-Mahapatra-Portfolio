@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { tracks, type Track } from '../data/portfolioData'
-import { useTurntable } from '../lib/useTurntable'
+import { useSoundtrack } from '../lib/SoundtrackContext'
 import PaperCard from './Card'
+import RadioScene from './RadioScene'
 
 const fmt = (s: number) => { const v = Math.max(0, Math.floor(s)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` }
 const INK = '#141414', PAPER = '#F6F1E7', MONO = '"JetBrains Mono", monospace', SANS = 'Inter, sans-serif'
@@ -224,7 +225,9 @@ function Deck({ playing, tr, reduced }: { playing: boolean; tr: Track; reduced: 
 /* ── section ────────────────────────────────────────────────── */
 export default function Turntable() {
   const reduced = !!useReducedMotion()
-  const P = useTurntable()
+  /* shared engine: the turntable, player and radio/CD deck control the same player */
+  const P = useSoundtrack()
+  const playerRef = P.playerRef
   const tr = tracks[P.idx]
   const stripRef = useRef<HTMLDivElement>(null)
   const cdRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -255,18 +258,27 @@ export default function Turntable() {
 
   return (
     <PaperCard id="soundtrack" kicker="on heavy rotation while building" title="MY SOUNDTRACK" aside={aside}>
-      <div className="grid items-center gap-7 lg:grid-cols-[1.1fr_1fr] lg:gap-9">
+      <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-9">
         {/* turntable */}
-        <div className="relative px-1 sm:px-3">
+        <div className="relative min-w-0 px-1 sm:px-3">
           <Deck playing={P.playing} tr={tr} reduced={reduced} />
         </div>
 
         {/* player */}
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-[0_20px_40px_-24px_rgba(70,10,0,.5)] sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <p className="font-mono text-[10px] font-semibold tracking-[.18em] text-signal">TRACK {String(P.idx + 1).padStart(2, '0')} · DESI ROTATION</p>
-              <span className="shrink-0 font-mono text-[8.5px] tracking-[.14em] text-ink/35">{P.synth ? 'SYNTH PREVIEW' : 'AUDIO FILE'}</span>
+              {P.engine === 'youtube' ? (
+                <a href={`https://www.youtube.com/watch?v=${tr.yt}`} target="_blank" rel="noopener noreferrer"
+                  className="shrink-0 font-mono text-[8.5px] tracking-[.14em] text-ink/35 transition hover:text-signal">
+                  STREAMING · YOUTUBE ↗
+                </a>
+              ) : (
+                <span className="shrink-0 font-mono text-[8.5px] tracking-[.14em] text-ink/35">
+                  {P.engine === 'file' ? 'AUDIO FILE' : 'SYNTH PREVIEW'}
+                </span>
+              )}
             </div>
 
             <motion.div key={tr.title}
@@ -280,6 +292,17 @@ export default function Turntable() {
                 <p className="truncate text-[14px] text-ink/55">{tr.artist}</p>
               </div>
             </motion.div>
+
+            {/* the disc on screen: official YouTube embed for the current track */}
+            <div className="relative mt-4 h-[148px] w-full overflow-hidden rounded-2xl border border-ink/10 bg-ink shadow-[0_16px_30px_-24px_rgba(40,10,0,.7)] sm:h-[176px]">
+              <div className="absolute inset-0 grid place-items-center px-4 text-center"
+                style={{ background: `linear-gradient(135deg, ${tr.c1} 0%, ${tr.c2} 100%)`, color: tr.ink }}>
+                <span className="font-hand text-[21px] leading-tight opacity-90">
+                  press play — streams “{tr.title}” from YouTube
+                </span>
+              </div>
+              <div ref={playerRef} className="absolute inset-0 [&_iframe]:h-full [&_iframe]:w-full" />
+            </div>
 
             <div className="mt-5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -320,6 +343,21 @@ export default function Turntable() {
           <p className="px-1 font-hand text-[23px] leading-tight text-ink/55">
             {P.playing ? 'Needle down. Volume up. Just water in hand.' : 'Pick a disc, drop the needle, keep building.'}
           </p>
+        </div>
+      </div>
+
+      {/* interactive radio + CD deck, moved here from the intro */}
+      <div className="mt-8 border-t border-ink/10 pt-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p className="font-mono text-[10px] uppercase tracking-[.18em] text-ink/50">
+            On the air · plug the radio in &amp; drop a disc
+          </p>
+          <span className="pill-label border border-ink/15 bg-white/60 text-ink/55">
+            Mouse · Touch · Keyboard
+          </span>
+        </div>
+        <div className="rs-embed">
+          <RadioScene active reduced={reduced} />
         </div>
       </div>
 
