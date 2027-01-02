@@ -38,11 +38,11 @@ function dotPose(q: number) {
   return { x, y, s: swell * settle * (1 - 0.9 * gone), o: 1 - gone }
 }
 
-/* PORTFOLIO is set as two rows of giant halftone letters. During the intro
-   the nine letters first pop along the sweeping chain, then settle into the
-   two-row lockup behind the sticker. */
-const WORD_ROWS = [['P', 'O', 'R', 'T'], ['F', 'O', 'L', 'I', 'O']]
-const LETTERS = WORD_ROWS.flat()
+/* PORTFOLIO is set on one giant halftone line above the sticker so every
+   letter stays readable. During the intro the nine letters first pop along
+   the sweeping chain, then converge and settle into the word above. */
+const WORD = 'PORTFOLIO'
+const LETTERS = WORD.split('')
 const LETTER_COUNT = LETTERS.length
 const CHAIN_POSE = [
   { x: 9.2, y: 46.3, s: 0.72, r: -6 },
@@ -104,7 +104,7 @@ export interface LandingProps {
 
 /**
  * Landing chapter — the reference-style hero: giant red halftone PORTFOLIO
- * lettering behind the die-cut sticker, hand lettering, a torn red mountain
+ * lettering above the die-cut sticker, hand lettering, a torn red mountain
  * and handwritten tags. It carries the auto-playing intro (delivered dot →
  * sweeping letter chain → lockup → sticker → mountain). The intro is updated
  * imperatively through `apply()` so its frames never re-render React.
@@ -307,16 +307,9 @@ const Landing = forwardRef<SceneHandle, LandingProps>(function Landing({ ch, liv
         {/* stage: giant PORTFOLIO letters + hand lettering + sticker */}
         <div ref={stageRef} className="land-stage">
           <div ref={lettersRef} className="land-word" aria-hidden data-landing-word>
-            {WORD_ROWS.map((row, r) => (
-              <div key={r} className="land-word-row">
-                {row.map((ch, c) => {
-                  const idx = r === 0 ? c : WORD_ROWS[0].length + c
-                  return (
-                    <span key={idx} ref={el => { letterRefs.current[idx] = el }}
-                      className="giant giant-paper land-letter">{ch}</span>
-                  )
-                })}
-              </div>
+            {LETTERS.map((ch, i) => (
+              <span key={i} ref={el => { letterRefs.current[i] = el }}
+                className="giant giant-paper land-letter">{ch}</span>
             ))}
           </div>
 

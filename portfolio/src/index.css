@@ -18,6 +18,8 @@
   --land-st: 50vh;
   --land-dot: clamp(10px, 1.25vw, 20px);
   --land-mh: calc((100vh - var(--land-st) - 0.215 * var(--land-sh)) / 0.2958);
+  /* top edge of the sticker in viewport coordinates */
+  --land-mtop: calc(var(--land-st) - var(--land-sh) * 0.235);
 }
 /* portrait screens: widen the stage so the letter block spans the phone */
 @media (max-aspect-ratio: 1/1) {
@@ -271,7 +273,7 @@ body::before {
   50% { transform: translate(-50%, -50%) scale(1.22); box-shadow: 0 0 26px 8px rgba(232, 52, 28, .5); }
 }
 
-/* ── landing chapter: giant PORTFOLIO lockup behind the sticker ── */
+/* ── landing chapter: giant PORTFOLIO line above the sticker ─── */
 .land-mountain {
   position: absolute; left: 50%;
   top: calc(var(--land-st) - var(--land-sh) * 0.5);
@@ -289,23 +291,27 @@ body::before {
   transform-origin: 50% 55%;
   z-index: 5; pointer-events: none;
   will-change: transform;
+  /* single-line PORTFOLIO fits the stage width and the gap above the sticker */
+  --land-head: clamp(60px, 6.4vh, 68px);
+  --land-gap: 10px;
+  --land-fs: min(calc(var(--land-sw) * 0.158), calc(15.8vw), calc((var(--land-mtop) - var(--land-head) - var(--land-gap)) * 1.219512));
+  --land-wtop: calc(var(--land-mtop) - var(--land-gap) - var(--land-fs) * 0.82 - (var(--land-st) - var(--land-sh) * 0.5));
 }
 .land-word {
-  position: absolute; inset-inline: 0; top: 12.5%;
-  z-index: 1; display: flex; flex-direction: column; align-items: center;
+  position: absolute; inset-inline: 0; top: var(--land-wtop);
+  z-index: 1; display: flex; justify-content: center; white-space: nowrap;
   pointer-events: none; will-change: opacity;
 }
-.land-word-row { display: flex; justify-content: center; white-space: nowrap; }
 .land-letter.giant {
   display: block;
-  font-size: calc(var(--land-sw) * 0.158);
+  font-size: var(--land-fs);
   line-height: 0.82;
   background-size: 9px 9px, auto, 100% 100%, 100% 100%;
   transform-origin: 50% 50%;
   will-change: transform, opacity;
 }
 .land-craft {
-  position: absolute; left: 14%; top: 23.5%;
+  position: absolute; left: 14%; top: calc(var(--land-wtop) - 1.35em);
   font-family: 'Caveat', cursive; font-weight: 600;
   font-size: max(12px, calc(var(--land-sw) * 0.0182));
   line-height: 1; color: var(--ink); white-space: nowrap;
@@ -313,7 +319,7 @@ body::before {
   z-index: 3;
 }
 @media (max-aspect-ratio: 1/1) {
-  .land-craft { left: 22.2%; top: 8%; }
+  .land-craft { left: 22.2%; }
 }
 .land-mascot {
   position: absolute; left: 50%; bottom: 27.4%;
