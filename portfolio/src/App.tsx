@@ -12,10 +12,11 @@ import Flipbook from './components/Flipbook'
 import Certifications from './components/Certifications'
 import ContactDock from './components/ContactDock'
 import Footer from './components/Footer'
+import { SoundtrackProvider } from './lib/SoundtrackContext'
 
 export default function App() {
   return (
-    <>
+    <SoundtrackProvider>
       <a href="#about"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:tracking-[.16em] focus:text-paper">
         SKIP TO CONTENT ↓
@@ -36,6 +37,6 @@ export default function App() {
         <ContactDock />
       </main>
       <Footer />
-    </>
+    </SoundtrackProvider>
   )
 }
